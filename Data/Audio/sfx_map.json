@@ -23,6 +23,9 @@
     "eat_chew":      { "audioId": "eat_chew" },
     "drink_water":   { "audioId": "drink_water" },
     "item_topack":   { "audioId": "item_topack" },
+    "item_pickup":   { "audioId": "item_pickup" },
+    "throw_release": { "audioId": "throw_release", "interruptible": true },
+    "throw_draw_audio": { "audioId": "throw_draw_blade", "interruptible": true },
 
     "combat_impact": {
         "mode": "impact",

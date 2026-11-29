@@ -1,8 +1,9 @@
 {
+    "_comment": "注意：rabble 投掷前摇（frame 1-3）手里的石头是美术直接烘焙进动画帧的（rabble_stick_throw.png 图集内），不依赖 throw_draw 事件。与 hero（longswordman_throw）不同——hero 帧美术手是空的，需要 BattleMode 监听 throw_draw 动态创建手持 sprite。给其他角色做投掷时先确认帧美术是否画了手持物：画了就不要挂 throw_draw（会双重叠加），没画才需要挂。throw_draw/throw_release 是 BattleMode 硬编码订阅的功能钩子，item_pickup 才是音频事件。",
     "clips": {
         "throw": {
             "events": [
-                { "frame": 1, "type": "throw_draw" },
+                { "frame": 1, "type": "item_pickup" },
                 { "frame": 4, "type": "throw_release" }
             ]
         }

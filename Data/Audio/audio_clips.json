@@ -23,6 +23,11 @@
         "pitch": [0.95, 1.05],
         "bus": "sfx"
     },
+     "throw_draw_blade": {
+        "clips": ["./Audio/sfx/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2/_converted/slice_04.wav"],
+        "volume": 0.75,
+        "bus": "sfx"
+    },
     "swing_metal_slide": {
         "clips": ["./Audio/sfx/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2/_converted/slice_05.wav"],
         "volume": 0.75,
@@ -192,6 +197,12 @@
     "item_pickup": {
         "clips": ["./Audio/sfx/138077__daboy291__picking_up_cell_phone_off_of_countertop_pickup.mp3"],
         "volume": 0.8,
+        "bus": "sfx"
+    },
+    "throw_release": {
+        "clips": ["./Audio/sfx/weapon/420626__glaneur-de-sons__sword-swing-b-soft-05.wav"],
+        "volume": 0.8,
+        "pitch": [0.9, 1.05],
         "bus": "sfx"
     },
     "item_topack": {

@@ -25,3 +25,4 @@ Indie Banjo Loop (75bpm) by ChristmasKrumble666 -- https://freesound.org/s/75641
 Biting Corn Chip, Chewing 05 by HECKFRICKER -- https://freesound.org/s/753316/ -- License: Creative Commons 0
 EarlyFiles-TSR-Drink Water by CAT-FOX_ALEX -- https://freesound.org/s/851202/ -- License: Creative Commons 0
 picking_up_cell_phone_off_of_countertop.wav by daboy291 -- https://freesound.org/s/138077/ -- License: Creative Commons 0
+Sword Swing B - Soft 05.wav by Glaneur de sons -- https://freesound.org/s/420626/ -- License: Attribution 4.0
