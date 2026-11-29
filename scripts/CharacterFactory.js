@@ -135,16 +135,19 @@ export function createHeroCharacter(scene, assets) {
             eat: {
                 spriteSheetUrl: "./Art/Sprite/longswordman/longswordman_eat.png",
                 atlasData: assets.atlas.hero.eat,
+                eventsData: assets.animationEvents?.hero?.eat,
                 loop: false
             },
             drink: {
                 spriteSheetUrl: "./Art/Sprite/longswordman/longswordman_drink.png",
                 atlasData: assets.atlas.hero.drink,
+                eventsData: assets.animationEvents?.hero?.drink,
                 loop: false
             },
             topack: {
                 spriteSheetUrl: "./Art/Sprite/longswordman/longswordman_topack.png",
                 atlasData: assets.atlas.hero.topack,
+                eventsData: assets.animationEvents?.hero?.topack,
                 loop: false
             },
             run: {

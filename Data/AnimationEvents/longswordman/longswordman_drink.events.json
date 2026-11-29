@@ -1,0 +1,9 @@
+{
+    "clips": {
+        "drink": {
+            "events": [
+                { "frame": 1, "type": "drink_water" }
+            ]
+        }
+    }
+}

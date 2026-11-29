@@ -22,3 +22,6 @@ crickets field closeup high frequency.flac by kyles -- https://freesound.org/s/6
 wagon cart on gravel by Martineerok -- https://freesound.org/s/486410/ -- License: Attribution 4.0
 Whip Crack 01.wav by CGEffex -- https://freesound.org/s/93100/ -- License: Attribution 4.0
 Indie Banjo Loop (75bpm) by ChristmasKrumble666 -- https://freesound.org/s/756411/ -- License: Creative Commons 0
+Biting Corn Chip, Chewing 05 by HECKFRICKER -- https://freesound.org/s/753316/ -- License: Creative Commons 0
+EarlyFiles-TSR-Drink Water by CAT-FOX_ALEX -- https://freesound.org/s/851202/ -- License: Creative Commons 0
+picking_up_cell_phone_off_of_countertop.wav by daboy291 -- https://freesound.org/s/138077/ -- License: Creative Commons 0

@@ -20,6 +20,9 @@
     "off_cloaked":    { "audioId": "off_cloaked" },
     "cloth_rustle":   { "audioId": "cloth_rustle" },
     "on_draw_sheath": { "audioId": "on_draw_sheath" },
+    "eat_chew":      { "audioId": "eat_chew" },
+    "drink_water":   { "audioId": "drink_water" },
+    "item_topack":   { "audioId": "item_topack" },
 
     "combat_impact": {
         "mode": "impact",

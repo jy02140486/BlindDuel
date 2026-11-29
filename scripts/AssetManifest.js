@@ -148,7 +148,10 @@ export const ASSET_MANIFEST = {
             sheath: "./Data/AnimationEvents/longswordman/longswordman_sheath.events.json",
             draw: "./Data/AnimationEvents/longswordman/longswordman_draw.events.json",
             throw: "./Data/AnimationEvents/longswordman/longswordman_throw.events.json",
-            run: "./Data/AnimationEvents/longswordman/longswordman_run.events.json"
+            run: "./Data/AnimationEvents/longswordman/longswordman_run.events.json",
+            eat: "./Data/AnimationEvents/longswordman/longswordman_eat.events.json",
+            drink: "./Data/AnimationEvents/longswordman/longswordman_drink.events.json",
+            topack: "./Data/AnimationEvents/longswordman/longswordman_topack.events.json"
         },
         rabble: {
             die: "./Data/AnimationEvents/rabble_stick/rabble_stick_die.events.json",

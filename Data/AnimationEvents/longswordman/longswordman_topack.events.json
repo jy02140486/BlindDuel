@@ -1,0 +1,9 @@
+{
+    "clips": {
+        "topack": {
+            "events": [
+                { "frame": 1, "type": "item_topack" }
+            ]
+        }
+    }
+}

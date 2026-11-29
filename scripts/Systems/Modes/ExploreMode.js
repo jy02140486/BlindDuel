@@ -990,6 +990,7 @@ export class ExploreMode extends BaseMode {
             phase: "pickup",
             pickable,
             consumeType,
+            pickupSoundPlayed: false,
         };
     }
 
@@ -1013,6 +1014,12 @@ export class ExploreMode extends BaseMode {
                 pickable.root.position.y = dy;
                 pickable.root.position.z = -0.01;
             }
+        }
+
+        // frame 1 = 抓握帧（物品到手瞬间）
+        if (seq.phase === "pickup" && !seq.pickupSoundPlayed ) {
+            seq.pickupSoundPlayed = true;
+            this.context.audioManager?.play("item_pickup");
         }
 
         // 检查阶段转换
