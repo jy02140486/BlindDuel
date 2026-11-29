@@ -26,3 +26,4 @@ Biting Corn Chip, Chewing 05 by HECKFRICKER -- https://freesound.org/s/753316/ -
 EarlyFiles-TSR-Drink Water by CAT-FOX_ALEX -- https://freesound.org/s/851202/ -- License: Creative Commons 0
 picking_up_cell_phone_off_of_countertop.wav by daboy291 -- https://freesound.org/s/138077/ -- License: Creative Commons 0
 Sword Swing B - Soft 05.wav by Glaneur de sons -- https://freesound.org/s/420626/ -- License: Attribution 4.0
+Music: "Happy Tune" by syncopika -- https://opengameart.org/content/happy-tune -- License: CC BY 3.0

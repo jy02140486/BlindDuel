@@ -151,6 +151,8 @@ export class Game {
 
         this.audioManager = new AudioManager(this.assets.audio ?? {});
         this.sharedContext.audioManager = this.audioManager;
+        this._audioScene = new BABYLON.Scene(this.engine);
+        this.audioManager.attachMusicScene(this._audioScene);
 
         this.gameplayEvents = new GameplayEventBus();
         this.sharedContext.gameplayEvents = this.gameplayEvents;

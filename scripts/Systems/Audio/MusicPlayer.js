@@ -28,7 +28,7 @@ export class MusicPlayer {
     }
 
     play(id, def, options = {}) {
-        if (!this._scene || !def || !def.url) return false;
+        if ((!this._scene) || !def || !def.url) return false;
         const sound = this._getOrLoad(id, def);
         if (!sound) return false;
         this._stopFade();
@@ -175,7 +175,7 @@ export class MusicPlayer {
             );
             sound.isReady = false;
         } catch (e) {
-            console.warn(`[MusicPlayer] load failed: ${id} (${def.url})`, e);
+            console.warn(`[MusicPlayer] load failed: ${id} (${def.url})\n  message: ${e?.message}\n  stack: ${e?.stack}`, e);
             return null;
         }
         this._sounds.set(id, sound);

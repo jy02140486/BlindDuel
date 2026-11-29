@@ -13,6 +13,7 @@ export class GameFlowManager {
         this.game = game;
         this.state = FLOW_STATE.MENU;
         this._starting = false;
+        this._menuMusicArmed = false;
         this.ui = new MainMenuUI({
             onNewGame: () => this.startNewGame(),
             onContinue: () => this.continueGame(),
@@ -20,6 +21,31 @@ export class GameFlowManager {
             playClickSound: () => this.game.audioManager?.play("ui_button_click"),
         });
         this._endingUI = new EndingOverlay({ onContinue: () => this._onEndingDismiss() });
+        this._armMenuMusic();
+    }
+
+    // 主菜单 BGM：走专用音频 Scene（game._audioScene），不依赖游戏场景生命周期。
+    // 浏览器 autoplay 政策下首次加载 ctx 是 suspended，需等首次交互 resume 后起播
+    _armMenuMusic() {
+        if (this.game._audioScene) {
+            this.game.audioManager?.attachMusicScene(this.game._audioScene);
+        }
+        const ctx = BABYLON?.Engine?.audioEngine?.audioContext;
+        if (!ctx || ctx.state === "running") {
+            this.game.audioManager?.stopMusic();
+            this.game.audioManager?.switchMusic("menu_music", "cut");
+            return;
+        }
+        if (this._menuMusicArmed) return;
+        this._menuMusicArmed = true;
+        const kick = async () => {
+            window.removeEventListener("pointerdown", kick);
+            window.removeEventListener("keydown", kick);
+            try { await ctx.resume(); } catch (e) {}
+            this.game.audioManager?.switchMusic("menu_music", "cut");
+        };
+        window.addEventListener("pointerdown", kick);
+        window.addEventListener("keydown", kick);
     }
 
     isPlaying() {
@@ -43,6 +69,7 @@ export class GameFlowManager {
         this._endingUI.hide();
         this._setHudVisible(false);
         this.ui.show();
+        this._armMenuMusic();
     }
 
     // 通关画面（计划 §5.4）：黑屏 + 一行字 + 任意键继续 → 回主菜单。

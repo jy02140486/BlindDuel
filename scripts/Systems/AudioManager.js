@@ -196,6 +196,11 @@ export class AudioManager {
         this._ambient.attachScene(babylonScene);
     }
 
+    // 主菜单无场景阶段：专用音频 Scene 作为 music 宿主（BGM 独立于游戏场景生命周期）
+    attachMusicScene(babylonScene) {
+        this._music.attachScene(babylonScene);
+    }
+
     detachScene() {
         this._pool.detachScene();
         this._music.detachScene();
