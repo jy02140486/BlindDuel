@@ -1,6 +1,6 @@
 {
     "id": "ep1_ending",
-    "durationMs": 5000,
+    "durationMs": 8500,
     "tracks": [
         {
             "id": "hero.command",
@@ -9,8 +9,8 @@
             "channel": "command",
             "clips": [
                 { "type": "inputLock", "atMs": 0, "locked": true },
-                { "type": "command", "atMs": 2000, "command": "run" },
-                 { "type": "moveActorByDirection", "startMs": 2000, "durationMs": 2700,"dir": [1, 0],"speed":8}
+                { "type": "command", "atMs": 1700, "command": "run" },
+                 { "type": "moveActorByDirection", "startMs": 1700, "durationMs": 5700,"dir": [1, 0],"speed":8}
             ]
         },
         {
@@ -20,26 +20,28 @@
             "channel": "command",
             "clips": [
                 { "type": "command", "atMs": 0, "command": "wait" },
-                { "type": "command", "atMs": 100, "command": "whip" },
-                 { "type": "moveActorByDirection", "startMs": 1300, "durationMs": 2700,"dir": [1, 0],"speed":10},
-                { "type": "command", "atMs": 3700, "command": "drive" }
+                { "type": "command", "atMs": 1600, "command": "whip" },
+                 { "type": "moveActorByDirection", "startMs": 2000, "durationMs": 4700,"dir": [1, 0],"speed":10},
+                { "type": "command", "atMs": 2200, "command": "drive" }
             ]
         },
         {
             "channel": "audio",
             "clips": [
-                { "type": "playAudio", "atMs": 400, "id": "whip_crack" },
-                { "type": "playAudio", "startMs": 1300, "durationMs": 2700, "id": "wagon_drive" }
+                { "type": "playAudio", "atMs": 1900, "id": "whip_crack" },
+                { "type": "playAudio", "startMs": 2600, "durationMs": 2700, "id": "wagon_drive" }
             ]
         },{
             "channel": "camera",
             "clips": [
-                { "type": "setCameraFrame", "atMs": 20, "center": [3.2, 2, 0], "height": 2, "orthoWidth": 26 },
-                { "type": "cameraBlend", "startMs": 20, "durationMs": 3200, "to": "scripted" },
+                { "type": "setCameraFrame", "atMs": 20, "center": [-1.7, 2, 0], "height": 3, "orthoWidth": 26 },
+                { "type": "cameraBlend", "startMs": 20, "durationMs": 1500, "to": "scripted" },
+                 { "type": "setCameraFrame", "atMs": 2400, "center": [7, 2, 0], "height": 6, "orthoWidth": 24 },
+                  { "type": "cameraBlend", "startMs": 2400, "durationMs": 5200, "to": "scripted" },
                 {
                     "type": "cameraEffect",
                     "effect": "fade",
-                    "startMs": 3000,
+                    "startMs": 6000,
                     "durationMs": 1500,
                     "color": "black",
                     "from": 0,
@@ -47,7 +49,7 @@
                 },
                 {
                     "type": "callback",
-                    "atMs": 4500,
+                    "atMs": 8000,
                     "fn": "ending_on_black"
                 }
             ]
