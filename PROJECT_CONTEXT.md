@@ -116,7 +116,7 @@ py .\.serve.ps1
 资源：
 - 动画图集：`Art/Sprite/longswordman/`、`Art/Sprite/rabble_stick/`、`Art/Sprite/manatarms_sword/`、`Art/Sprite/NPCs/`
 - 碰撞蒙版图集：`Data/CollisionMask/longswordman/`、`Data/CollisionMask/rabble_stick/`、`Data/CollisionMask/manatarms_sword/`
-- 根运动数据：`Data/RootMotion/longswordman/`、`Data/RootMotion/rabble_stick/`、`Data/RootMotion/manatarms/`、`Data/RootMotion/NPCs/`
+- 根运动数据：`Data/RootMotion/longswordman/`、`Data/RootMotion/rabble_stick/`、`Data/RootMotion/manatarms_sword/`、`Data/RootMotion/NPCs/`
 - NPC 占用盒数据：`Data/RootMotion/NPCs/*.occupancy.json`
 - 碰撞扫描输出：`Data/CollisionMask/**/*.collider.json`
 - 推盒扫描源：`Data/PushBox/<char>/*.png`（pushbox mask atlas，`extract_collision_boxes.ps1 -PushBoxPng` 参数传入生成）

@@ -1,8 +1,8 @@
 ﻿{
     "source":  {
-                   "atlasJson":  "Data/RootMotion/manatarms/manatarms_sword_CS_provoke.json",
-                   "collisionPng":  "Data/RootMotion/manatarms/manatarms_sword_CS_provoke.png",
-                   "rootPng":  "Data/RootMotion/manatarms/manatarms_sword_CS_provoke.png",
+                   "atlasJson":  "Data/RootMotion/manatarms_sword/manatarms_sword_CS_provoke.json",
+                   "collisionPng":  "Data/RootMotion/manatarms_sword/manatarms_sword_CS_provoke.png",
+                   "rootPng":  "Data/RootMotion/manatarms_sword/manatarms_sword_CS_provoke.png",
                    "pushboxPng":  null,
                    "collisionTypeColors":  [
                                                {

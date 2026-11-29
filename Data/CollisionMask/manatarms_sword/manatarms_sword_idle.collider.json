@@ -2,7 +2,7 @@
     "source":  {
                    "atlasJson":  ".\\Data\\CollisionMask\\manatarms_sword\\manatarms_sword_idle.json",
                    "collisionPng":  ".\\Data\\CollisionMask\\manatarms_sword\\manatarms_sword_idle.png",
-                   "rootPng":  ".\\Data\\RootMotion\\manatarms\\manatarms_sword_idle.png",
+                   "rootPng":  ".\\Data\\RootMotion\\manatarms_sword\\manatarms_sword_idle.png",
                    "pushboxPng":  ".\\Data\\PushBox\\manatarms_sword\\manatarms_sword_idle.png",
                    "collisionTypeColors":  [
                                                {

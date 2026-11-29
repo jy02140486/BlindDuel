@@ -2,7 +2,7 @@
     "source":  {
                    "atlasJson":  "Data/CollisionMask/manatarms_sword/manatarms_sword_knockdown.json",
                    "collisionPng":  "Data/CollisionMask/manatarms_sword/manatarms_sword_knockdown.png",
-                   "rootPng":  "Data/RootMotion/manatarms/manatarms_sword_knockdown.png",
+                   "rootPng":  "Data/RootMotion/manatarms_sword/manatarms_sword_knockdown.png",
                    "pushboxPng":  "Data/PushBox/manatarms_sword/manatarms_sword_knockdown.png",
                    "collisionTypeColors":  [
                                                {

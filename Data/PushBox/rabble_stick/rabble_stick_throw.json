@@ -70,7 +70,6 @@
    { "name": "mainvisual", "opacity": 255, "blendMode": "normal" },
    { "name": "lowerbody", "opacity": 255, "blendMode": "normal" },
    { "name": "rightarm", "opacity": 255, "blendMode": "normal" },
-   { "name": "Layer 2", "opacity": 255, "blendMode": "normal" },
    { "name": "body", "opacity": 255, "blendMode": "normal" },
    { "name": "leftarm", "opacity": 255, "blendMode": "normal" },
    { "name": "pushbox", "opacity": 255, "blendMode": "normal" },

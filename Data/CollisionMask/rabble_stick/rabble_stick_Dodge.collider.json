@@ -1,11 +1,12 @@
 ﻿{
     "source":  {
-                   "collisionAtlasJson":  "Data/CollisionMask/rabble_stick/rabble_stick_Dodge.json",
-                   "collisionAtlasPng":  "Data/CollisionMask/rabble_stick/rabble_stick_Dodge.png",
-                   "rootAtlasJson":  "Data/RootMotion/rabble_stick/rabble_stick_Dodge.json",
-                   "rootAtlasPng":  "Data/RootMotion/rabble_stick/rabble_stick_Dodge.png",
-                   "pushboxAtlasJson":  null,
-                   "pushboxAtlasPng":  null,
+                   "atlasJson":  "Data/CollisionMask/rabble_stick/rabble_stick_Dodge.json",
+                   "collisionPng":  "Data/CollisionMask/rabble_stick/rabble_stick_Dodge.png",
+                   "rootPng":  "Data/RootMotion/rabble_stick/rabble_stick_Dodge.png",
+                   "pushboxPng":  "Data/PushBox/rabble_stick/rabble_stick_Dodge.png",
+                   "pushboxSource":  "scan",
+                   "trailMarkerPng":  null,
+                   "trailMarkerSource":  "none",
                    "collisionTypeColors":  [
                                                {
                                                    "key":  "hitbox",
@@ -27,11 +28,14 @@
                                                }
                                            ],
                    "pushboxColor":  "#00FF88",
+                   "trailMarkerColor":  "#00FFFF",
                    "rootColor":  "#7082C1",
+                   "handColor":  "#FF00FF",
                    "colorTolerance":  0,
                    "minPixels":  6,
                    "minRootPixels":  1,
-                   "generatedAtUtc":  "2026-09-15T17:04:50.6985744Z"
+                   "minTrailMarkerPixels":  2,
+                   "generatedAtUtc":  "2026-11-29T06:02:08.0430959Z"
                },
     "frames":  [
                    {
@@ -54,13 +58,28 @@
                                          "h":  36,
                                          "angle":  90,
                                          "pixelCount":  2952
+                                     },
+                                     {
+                                         "id":  "pushbox_0",
+                                         "type":  "pushbox",
+                                         "subtype":  null,
+                                         "cx":  73.5,
+                                         "cy":  107,
+                                         "w":  48,
+                                         "h":  29,
+                                         "angle":  0,
+                                         "pixelCount":  1392
                                      }
                                  ],
+                       "trailMarkers":  [
+
+                                        ],
                        "anchors":  {
                                        "root":  {
                                                     "cx":  78,
                                                     "cy":  119.5
-                                                }
+                                                },
+                                       "hand":  null
                                    }
                    },
                    {
@@ -83,13 +102,28 @@
                                          "h":  36,
                                          "angle":  90,
                                          "pixelCount":  2952
+                                     },
+                                     {
+                                         "id":  "pushbox_1",
+                                         "type":  "pushbox",
+                                         "subtype":  null,
+                                         "cx":  84.5,
+                                         "cy":  107,
+                                         "w":  48,
+                                         "h":  29,
+                                         "angle":  0,
+                                         "pixelCount":  1392
                                      }
                                  ],
+                       "trailMarkers":  [
+
+                                        ],
                        "anchors":  {
                                        "root":  {
                                                     "cx":  83,
                                                     "cy":  114.5
-                                                }
+                                                },
+                                       "hand":  null
                                    }
                    }
                ]

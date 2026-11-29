@@ -3,8 +3,10 @@
                    "atlasJson":  "Data/CollisionMask/rabble_stick/rabble_stick_move.json",
                    "collisionPng":  "Data/CollisionMask/rabble_stick/rabble_stick_move.png",
                    "rootPng":  "Data/RootMotion/rabble_stick/rabble_stick_move.png",
-                   "pushboxPng":  null,
+                   "pushboxPng":  "Data/PushBox/rabble_stick/rabble_stick_move.png",
+                   "pushboxSource":  "scan",
                    "trailMarkerPng":  null,
+                   "trailMarkerSource":  "none",
                    "collisionTypeColors":  [
                                                {
                                                    "key":  "hitbox",
@@ -33,7 +35,7 @@
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-05T18:30:44.7077627Z"
+                   "generatedAtUtc":  "2026-11-29T05:23:59.6079465Z"
                },
     "frames":  [
                    {
@@ -56,6 +58,17 @@
                                          "h":  40,
                                          "angle":  90,
                                          "pixelCount":  3720
+                                     },
+                                     {
+                                         "id":  "pushbox_0",
+                                         "type":  "pushbox",
+                                         "subtype":  null,
+                                         "cx":  90,
+                                         "cy":  106,
+                                         "w":  49,
+                                         "h":  35,
+                                         "angle":  0,
+                                         "pixelCount":  1715
                                      }
                                  ],
                        "trailMarkers":  [
@@ -89,6 +102,17 @@
                                          "h":  40,
                                          "angle":  90,
                                          "pixelCount":  3920
+                                     },
+                                     {
+                                         "id":  "pushbox_1",
+                                         "type":  "pushbox",
+                                         "subtype":  null,
+                                         "cx":  90,
+                                         "cy":  106,
+                                         "w":  49,
+                                         "h":  35,
+                                         "angle":  0,
+                                         "pixelCount":  1715
                                      }
                                  ],
                        "trailMarkers":  [

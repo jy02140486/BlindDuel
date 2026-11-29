@@ -3,8 +3,10 @@
                    "atlasJson":  "Data/CollisionMask/longswordman/longswordman_Guard.json",
                    "collisionPng":  "Data/CollisionMask/longswordman/longswordman_Guard.png",
                    "rootPng":  "Data/RootMotion/longswordman/longswordman_Guard.png",
-                   "pushboxPng":  null,
+                   "pushboxPng":  "Data/PushBox/longswordman/longswordman_Guard.png",
+                   "pushboxSource":  "scan",
                    "trailMarkerPng":  null,
+                   "trailMarkerSource":  "none",
                    "collisionTypeColors":  [
                                                {
                                                    "key":  "hitbox",
@@ -33,7 +35,7 @@
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-05T18:24:14.9637515Z"
+                   "generatedAtUtc":  "2026-11-29T05:26:52.1407454Z"
                },
     "frames":  [
                    {
@@ -67,6 +69,17 @@
                                          "h":  25.816,
                                          "angle":  25.681,
                                          "pixelCount":  1883
+                                     },
+                                     {
+                                         "id":  "pushbox_0",
+                                         "type":  "pushbox",
+                                         "subtype":  null,
+                                         "cx":  66.5,
+                                         "cy":  110.5,
+                                         "w":  42,
+                                         "h":  28,
+                                         "angle":  0,
+                                         "pixelCount":  1176
                                      }
                                  ],
                        "trailMarkers":  [
@@ -100,6 +113,17 @@
                                          "h":  48,
                                          "angle":  90,
                                          "pixelCount":  3840
+                                     },
+                                     {
+                                         "id":  "pushbox_1",
+                                         "type":  "pushbox",
+                                         "subtype":  null,
+                                         "cx":  66.5,
+                                         "cy":  110.5,
+                                         "w":  42,
+                                         "h":  28,
+                                         "angle":  0,
+                                         "pixelCount":  1176
                                      }
                                  ],
                        "trailMarkers":  [
@@ -144,6 +168,17 @@
                                          "h":  24,
                                          "angle":  90,
                                          "pixelCount":  864
+                                     },
+                                     {
+                                         "id":  "pushbox_2",
+                                         "type":  "pushbox",
+                                         "subtype":  null,
+                                         "cx":  66.5,
+                                         "cy":  110.5,
+                                         "w":  42,
+                                         "h":  28,
+                                         "angle":  0,
+                                         "pixelCount":  1176
                                      }
                                  ],
                        "trailMarkers":  [

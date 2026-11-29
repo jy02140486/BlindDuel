@@ -2,9 +2,11 @@
     "source":  {
                    "atlasJson":  "Data/CollisionMask/manatarms_sword/manatarms_sword_smash.json",
                    "collisionPng":  "Data/CollisionMask/manatarms_sword/manatarms_sword_smash.png",
-                   "rootPng":  "Data/RootMotion/manatarms/manatarms_sword_smash.png",
+                   "rootPng":  "Data/RootMotion/manatarms_sword/manatarms_sword_smash.png",
                    "pushboxPng":  "Data/PushBox/manatarms_sword/manatarms_sword_smash.png",
+                   "pushboxSource":  "scan",
                    "trailMarkerPng":  "Data/TrailMarker/manatarms_sword/manatarms_sword_smash.png",
+                   "trailMarkerSource":  "scan",
                    "collisionTypeColors":  [
                                                {
                                                    "key":  "hitbox",
@@ -33,7 +35,7 @@
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-03T01:23:27.3137178Z"
+                   "generatedAtUtc":  "2026-11-29T06:02:56.7423826Z"
                },
     "frames":  [
                    {

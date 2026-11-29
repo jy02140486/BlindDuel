@@ -2,7 +2,7 @@
     "source":  {
                    "atlasJson":  "Data/CollisionMask/manatarms_sword/manatarms_sword_reverse_quart.json",
                    "collisionPng":  "Data/CollisionMask/manatarms_sword/manatarms_sword_reverse_quart.png",
-                   "rootPng":  "Data/RootMotion/manatarms/manatarms_sword_reverse_quart.png",
+                   "rootPng":  "Data/RootMotion/manatarms_sword/manatarms_sword_reverse_quart.png",
                    "pushboxPng":  "Data/PushBox/manatarms_sword/manatarms_sword_reverse_quart.png",
                    "trailMarkerPng":  "Data/TrailMarker/manatarms_sword/manatarms_sword_reverse_quart.png",
                    "collisionTypeColors":  [

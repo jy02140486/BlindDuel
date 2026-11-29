@@ -141,4 +141,13 @@ powershell -ExecutionPolicy Bypass -File scripts/tools/extract_rootmotion_occupa
 4. **Root 缺失回退**：occupancy 脚本中，若某帧无 root 像素，会复用上一帧的 root 位置。
 5. **旧脚本路径**：`scripts/extract_collision_boxes.ps1` 是旧文件（文件锁残留），请使用 `scripts/tools/` 下的版本。
 6. **可选输入参数遗漏与缓存回退**：漏传参数时脚本会回退读 `.scancache` 缓存，无缓存则按目录约定探测 PNG 自动扫描建缓存（产物 `source.pushboxSource` / `trailMarkerSource` 记录 scan/cache/none 来源）；只有连 mask PNG 都找不到才 WARNING。旧版 `.collider.json` 若是特性上线前扫的，可能连字段都没有（如 `trailMarkers`），判数据过期时按此排查。
-7. **目录命名不一致**：TrailMarker/PushBox 下 rabble 的目录是 `rabblestick`（无下划线），而 CollisionMask/RootMotion 是 `rabble_stick`，命令里三处路径要分别核对。
+7. **老 schema 产物「假溯源」陷阱（26.11.29 发现）**：`source.pushboxPng` 记录了路径 ≠ 帧内有 pushbox 数据。如 `rabble_stick_throw.collider.json`（2026-10-15 旧版 schema）记录了 `pushboxPng` 路径，但既无 `pushboxSource`/`trailMarkerSource` 字段、所有帧也无任何 `type: "pushbox"` 的 box，运行时 PushboxResolver 过滤结果为空，该状态角色完全不参与推挤分离（穿模）。**判数据过期必查三项**：① `source.pushboxSource` 字段是否存在（缺失即老 schema）；② 值是否为 `scan`/`cache`（`none` 或缺失 = 无数据）；③ `grep` 帧内是否有 `"type":  "pushbox"`。同样思路检查 trailMarkers。历史案例：rabble move/idle/throw 与 longswordman Guard 均为 `pushboxPng: null` 或假溯源，重扫后修复（输入 PNG 一直在，是旧产物漏扫）。
+8. **目录命名不一致（速查表）**：各输入目录的角色子目录名不统一，拼路径前必查：
+
+   | 角色 | CollisionMask / PushBox | RootMotion | TrailMarker |
+   |---|---|---|---|
+   | longswordman | `longswordman` | `longswordman` | `longswordman` |
+   | rabble_stick | `rabble_stick` | `rabble_stick` | `rabblestick`（无下划线） |
+   | manatarms_sword | `manatarms_sword` | `manatarms_sword`（26.11.29 由 `manatarms` 重命名统一） | `manatarms_sword` |
+
+   26.11.29 实际踩坑（已随目录重命名解决）：manatarms 的 RootMotion 目录曾是不带 `_sword` 后缀的 `manatarms`，重扫 smash 时误传 `Data/RootMotion/manatarms_sword/...` 导致脚本加载不存在的 PNG 报「参数无效」崩溃（`[System.Drawing.Bitmap]::new` 处）。拿不准时先查现有 `.collider.json` 产物 `source.rootPng` 的实际路径。另外批量脚本中可选参数（PushBox/TrailMarker）条件为假时**必须整个参数不传**（用 `$argList` 数组追加），不能写 `-ParamPng $(if (...) {...})`——空展开会留下参数名没值，报「缺少参数」直接退出。
