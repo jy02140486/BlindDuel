@@ -9,6 +9,7 @@
             "channel": "command",
             "clips": [
                 { "type": "inputLock", "atMs": 0, "locked": true },
+                { "type": "faceWorldX", "atMs": 100, "direction": 1 },
                 { "type": "command", "atMs": 1700, "command": "run" },
                  { "type": "moveActorByDirection", "startMs": 1700, "durationMs": 5700,"dir": [1, 0],"speed":8}
             ]
