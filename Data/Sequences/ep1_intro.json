@@ -37,7 +37,7 @@
       "clips": [
         { "type": "inputLock", "atMs": 0, "locked": true },
         { "type": "command", "atMs": 200, "command": "walk" },
-        { "type": "moveActorTo", "startMs": 200, "durationMs": 1500, "x": -23, "y": 0, "speed": 1.4 , "startPos": [-28, 0]},
+        { "type": "moveActorTo", "startMs": 200, "durationMs": 1500, "x": -23, "y": -0.3, "speed": 1.4 , "startPos": [-28, -0.7]},
         { "type": "inputLock", "atMs": 6600, "locked": false }
       ]
     },
@@ -48,7 +48,7 @@
       "channel": "movement",
       "clips": [
         { "type": "command", "atMs": 600, "command": "walk" },
-        { "type": "moveActorTo", "startMs": 400, "durationMs": 1600, "x": -19.7, "y": 0, "speed": 1.4, "startPos": [-26, -0.7]},
+        { "type": "moveActorTo", "startMs": 400, "durationMs": 1600, "x": -19.7, "y": -0.40, "speed": 1.4, "startPos": [-26, -1]},
         { "type": "faceWorldX", "atMs": 2000, "direction": -1 },
         { "type": "command", "atMs": 2050, "command": "idle" },
         { "type": "faceWorldX", "atMs": 3600, "direction": 1 },
