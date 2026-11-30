@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>itch 视口模拟器（本地测试用，勿部署）</title>
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: #1a1b22;
+            color: #c9c4b4;
+            font: 13px/1.4 Consolas, monospace;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: #22242e;
+            border-bottom: 1px solid #3a3d4a;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+        #toolbar label { display: flex; align-items: center; gap: 4px; }
+        #toolbar select, #toolbar input {
+            background: #131418;
+            color: #e8e2d0;
+            border: 1px solid #4a4d5a;
+            border-radius: 3px;
+            font: inherit;
+            padding: 3px 6px;
+        }
+        #toolbar input[type="number"] { width: 70px; }
+        #toolbar button {
+            background: #2e3140;
+            color: #e8e2d0;
+            border: 1px solid #4a4d5a;
+            border-radius: 3px;
+            font: inherit;
+            padding: 3px 12px;
+            cursor: pointer;
+        }
+        #toolbar button:hover { background: #3c4052; }
+        #viewport-info { margin-left: auto; color: #7fffd4; }
+        #stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        #frame {
+            border: 1px solid #4a4d5a;
+            background: #000;
+            display: block;
+        }
+        #fit-scale {
+            position: absolute;
+            left: 12px;
+            bottom: 8px;
+            color: #8a8676;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar">
+        <label>预设
+            <select id="preset">
+                <option value="1280x720" selected>16:9 — 1280×720（itch 常见）</option>
+                <option value="960x540">16:9 — 960×540</option>
+                <option value="1920x1080">16:9 — 1920×1080</option>
+                <option value="960x600">itch 默认 — 960×600</option>
+                <option value="1024x768">4:3 — 1024×768</option>
+                <option value="window">全窗口（原始本地行为）</option>
+            </select>
+        </label>
+        <label>宽 <input type="number" id="w" value="1280" min="320" step="10"></label>
+        <label>高 <input type="number" id="h" value="720" min="240" step="10"></label>
+        <label><input type="checkbox" id="fit" checked> 缩放适配窗口</label>
+        <button id="reload">应用并重载</button>
+        <span id="viewport-info"></span>
+    </div>
+    <div id="stage">
+        <iframe id="frame" src="babylon_demo.html"></iframe>
+        <div id="fit-scale"></div>
+    </div>
+    <script>
+        const frame = document.getElementById("frame");
+        const stage = document.getElementById("stage");
+        const presetSel = document.getElementById("preset");
+        const wInput = document.getElementById("w");
+        const hInput = document.getElementById("h");
+        const fitChk = document.getElementById("fit");
+        const info = document.getElementById("viewport-info");
+        const fitScale = document.getElementById("fit-scale");
+
+        presetSel.addEventListener("change", () => {
+            const v = presetSel.value;
+            if (v === "window") return;
+            const [w, h] = v.split("x");
+            wInput.value = w;
+            hInput.value = h;
+            apply();
+        });
+        document.getElementById("reload").addEventListener("click", apply);
+        fitChk.addEventListener("change", apply);
+        window.addEventListener("resize", apply);
+
+        function apply() {
+            frame.src = "babylon_demo.html";
+            const isFull = presetSel.value === "window";
+            if (isFull) {
+                frame.style.width = "100%";
+                frame.style.height = "100%";
+                frame.style.transform = "none";
+                fitScale.textContent = "";
+                info.textContent = "全窗口模式";
+                return;
+            }
+            const w = Math.max(320, +wInput.value || 1280);
+            const h = Math.max(240, +hInput.value || 720);
+            frame.style.width = w + "px";
+            frame.style.height = h + "px";
+            frame.style.transformOrigin = "center center";
+
+            const availW = stage.clientWidth - 24;
+            const availH = stage.clientHeight - 24;
+            let scale = 1;
+            if (fitChk.checked && (w > availW || h > availH)) {
+                scale = Math.min(availW / w, availH / h);
+            }
+            frame.style.transform = scale < 1 ? `scale(${scale.toFixed(4)})` : "none";
+            fitScale.textContent = scale < 1 ? `显示缩放 ×${scale.toFixed(3)}（逻辑视口不变）` : "";
+
+            const aspect = (w / h).toFixed(4);
+            const orthoH = (26 / (w / h)).toFixed(3);
+            info.textContent = `逻辑视口 ${w}×${h}  aspect=${aspect}  orthoHeight=${orthoH}`;
+        }
+
+        apply();
+    </script>
+</body>
+</html>

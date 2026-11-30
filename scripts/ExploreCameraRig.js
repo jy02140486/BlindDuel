@@ -260,9 +260,10 @@ export class ExploreCameraRig {
             const maxCamX = b.maxX !== undefined ? b.maxX - halfWidth : Infinity;
             if (minCamX > maxCamX) {
                 if (!this._axisWarnedX) {
-                    console.warn(`[ExploreCameraRig] camera boundary X 轴区间不足 (viewsize=${halfWidth * 2})，X 轴 clamp 已跳过`);
+                    console.warn(`[ExploreCameraRig] camera boundary X 轴区间不足 (viewsize=${halfWidth * 2}, window=${window.innerWidth}x${window.innerHeight})，X 轴冻结在边界中心`);
                     this._axisWarnedX = true;
                 }
+                clampedX = (b.minX + b.maxX) / 2;
             } else {
                 clampedX = Math.max(minCamX, Math.min(maxCamX, desiredX));
             }
@@ -273,9 +274,10 @@ export class ExploreCameraRig {
             const maxCamY = b.maxY !== undefined ? b.maxY - halfHeight : Infinity;
             if (minCamY > maxCamY) {
                 if (!this._axisWarnedY) {
-                    console.warn(`[ExploreCameraRig] camera boundary Y 轴区间不足 (viewsize=${halfHeight * 2})，Y 轴 clamp 已跳过`);
+                    console.warn(`[ExploreCameraRig] camera boundary Y 轴区间不足 (viewsize=${halfHeight * 2}, window=${window.innerWidth}x${window.innerHeight})，Y 轴冻结在边界中心`);
                     this._axisWarnedY = true;
                 }
+                clampedY = (b.minY + b.maxY) / 2;
             } else {
                 clampedY = Math.max(minCamY, Math.min(maxCamY, desiredY));
             }
@@ -301,9 +303,12 @@ export class ExploreCameraRig {
             const maxCamX = b.maxX !== undefined ? b.maxX - halfWidth : Infinity;
             if (minCamX <= maxCamX) {
                 this._cameraPosition.x = Math.max(minCamX, Math.min(maxCamX, this._cameraPosition.x));
-            } else if (!this._axisWarnedX) {
-                console.warn(`[ExploreCameraRig] camera boundary X 轴区间不足 (viewsize=${halfWidth * 2})，X 轴 clamp 已跳过`);
-                this._axisWarnedX = true;
+            } else {
+                if (!this._axisWarnedX) {
+                    console.warn(`[ExploreCameraRig] camera boundary X 轴区间不足 (viewsize=${halfWidth * 2}, window=${window.innerWidth}x${window.innerHeight})，X 轴冻结在边界中心`);
+                    this._axisWarnedX = true;
+                }
+                this._cameraPosition.x = (b.minX + b.maxX) / 2;
             }
         }
 
@@ -312,9 +317,12 @@ export class ExploreCameraRig {
             const maxCamY = b.maxY !== undefined ? b.maxY - halfHeight : Infinity;
             if (minCamY <= maxCamY) {
                 this._cameraPosition.y = Math.max(minCamY, Math.min(maxCamY, this._cameraPosition.y));
-            } else if (!this._axisWarnedY) {
-                console.warn(`[ExploreCameraRig] camera boundary Y 轴区间不足 (viewsize=${halfHeight * 2})，Y 轴 clamp 已跳过`);
-                this._axisWarnedY = true;
+            } else {
+                if (!this._axisWarnedY) {
+                    console.warn(`[ExploreCameraRig] camera boundary Y 轴区间不足 (viewsize=${halfHeight * 2}, window=${window.innerWidth}x${window.innerHeight})，Y 轴冻结在边界中心`);
+                    this._axisWarnedY = true;
+                }
+                this._cameraPosition.y = (b.minY + b.maxY) / 2;
             }
         }
     }

@@ -5,9 +5,9 @@
     "music": "tavern_hall_music",
     "exploreCamera": {
         "followDistance": 17,
-        "followHeight": 3.5,
+        "followHeight": 3.2,
         "smoothing": 0.12,
-        "orthoWidth": 26
+        "orthoWidth": 20
     },
     "transition": { "fade": true, "fadeOutMs": 400, "fadeInMs": 600 },
     "stageMask": "tavern_indoor",
@@ -260,7 +260,7 @@
                         "tileSize": { "width": 6.4, "height": 4.8 },
                         "x": 0,
                         "y": 4,
-                        "width": 32,
+                        "width": 48,
                         "height": 4.5
                     }
                 ]

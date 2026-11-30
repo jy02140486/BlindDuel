@@ -23,6 +23,11 @@ py .\.serve.ps1
 ```   
 访问：`http://127.0.0.1:9000/babylon_demo.html`
 
+itch 视口模拟（固定尺寸 iframe 嵌入，复现部署版 16:9 视口，相机边界/布局类 bug 本地验证用）：
+```
+http://127.0.0.1:9000/itch_view.html
+```
+
 ## 3. 当前目录与关键文件
 - 演示入口：`index.html` / `babylon_demo.html`
 - 角色演示主逻辑：`character_demo.js`
@@ -77,7 +82,7 @@ py .\.serve.ps1
 - TimelineSequencer 用户文档：`docs/TimelineSequencer User Guide.md`
 - 相机管理器：`scripts/Systems/CameraManager.js`
 - 决斗相机：`scripts/DuelCameraRig.js`
-- 探索相机：`scripts/ExploreCameraRig.js`
+- 探索相机：`scripts/ExploreCameraRig.js`（cameraBoundaries 正交视窗 clamp：轴区间不足时该轴冻结在边界中心对称溢出；视口尺寸读 `window.innerWidth/innerHeight`，宽高比敏感，本地测试建议走 `itch_view.html` 对齐 itch iframe 16:9）
 - 演出相机：`scripts/ScriptedCameraRig.js`（正交固定画幅，sequence 专用）
 - 舞台边界：`scripts/Systems/StageBoundary.js`
 - 推盒解析器：`scripts/Systems/PushboxResolver.js`
@@ -185,6 +190,7 @@ py .\.serve.ps1
 19. **Companion 碰撞与避障**（设计文档 `plans/archived/Companion 碰撞与避障设计.MD`，Step 1-4 已落地）：本游戏是 beat'em up 风格 2.5D（XY 二维移动，Y 是远近不是跳跃，无跳跃机制，walkArea 通常狭长矩形）。① Charlotte 同时进 `dynamicActors` + `staticBlockers`（`ExploreMode._buildIndices` 用 `if` 非 `else if` 允许双重身份，勿加 `!isCompanion` 排除）；② `NpcCharacter.isBlockingNow()` 基于 `_isFollowing` 标志（非 currentBehavior getter）：`blocksMovement && !_isFollowing` 才阻挡，`setFollowing` 由 `NpcController.startFollow`/`stop` 维护；③ `ExploreCollisionSystem.resolveMovement` 循环 blockers 必须 self-exclusion（`if (blocker === entity) continue;`），否则 companion 会阻挡自己，sequence 期间把她移到 walkArea 边界时会被挤出；④ `FollowingBehavior` 双轴 (X+Y) 跟随 + Y 轴 Separation：X 用 `followStart/Stop`，Y 用 `followDeadbandY/StopY`（player.y+区间停，不抠死同 y），Separation 的 `_sepDirY` 带 hysteresis（enter 时锁定 sign 避免穿越玩家时正负翻转抖动）；⑤ `ExploreCollisionSystem` debug mesh 必须挂 `entity.root` 作 parent（local position 按 AABB 中心偏移），否则 debug 框不跟随移动会误判碰撞范围虚大；⑥ `dynamicActors` 解算顺序固定 player → companion（player 先 push、先解算），companion 跟的是 player 本帧最新位置，避免同帧互相参考振荡。遗留 §10.3「Charlotte following 移动中被玩家挡」未实现（player 未进 blockers）。
 20. **Animation pause/resume 设计约定**（TimelineSequencer 新增 clip）：`pauseAnimation` / `resumeAnimation` 只在 `FrameAnimationComponent` 层冻结帧推进，不改 CharacterBase 上层逻辑。`_consumeTransition` 正常执行但 `normalizedTime` 不变，依赖动画进度的 transition 条件自然 freeze。`enterState` 内部 `animation.play()` 会重置 `_paused = false`，所以 pause 期间发生状态切换会自动解除暂停，不会残留脏状态。详见 TimelineSequencer User Guide §5.16 / §5.17。
 21. **cameraBlend 静态快照缺陷与三者对齐规则**（26.11.14 定性，修复性价比低暂接受）：`cameraBlend` 的 `toState` 是 startBlend 时的一次性快照，blend 期间目标位移积攒到 endBlend 归还瞬间释放成镜头跳变（实测 5.5s blend 攒 2.1 单位 target 瞬移）。设计规则：退场类 sequence 的**最后一段 `cameraBlend.endMs`、`switchMode.atMs`、`durationMs` 三者对齐**，归还/切模式/序列结束同帧完成无冻结窗口——只对齐 switchMode 和 durationMs、blend end 留前是不够的。诊断特征与修复尝试记录见 TimelineSequencer User Guide §9.4 规范 2 / 规范 4。
+22. **视口宽高比敏感性**：相机 clamp（ExploreCameraRig/DuelCameraRig）与正交尺寸依赖 `window.innerWidth/innerHeight`；itch 部署页嵌在固定 16:9 iframe 里，本地宽扁窗口下行为可能不同（26.11.30 tavern hall Y 轴边界跳过 bug 即此因）。本地复现部署视口用 `itch_view.html`，不要用改窗口大小的方式验证相机边界。
 
 ## 7. 当前文件结构
 > 文件清单见 §3「当前目录与关键文件」（含职责说明），不再单独维护树形结构，避免双份不同步。
