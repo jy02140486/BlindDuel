@@ -220,7 +220,7 @@ export function createRabbleStickCharacter(scene, assets) {
                 loop: false
             },
             dodge: {
-                spriteSheetUrl: "./Art/Sprite/rabble_stick/rabble_stick_dodge.png",
+                spriteSheetUrl: "./Art/Sprite/rabble_stick/rabble_stick_Dodge.png",
                 atlasData: assets.atlas.rabble.dodge,
                 colliderData: assets.colliders.rabble.dodge,
                 loop: false

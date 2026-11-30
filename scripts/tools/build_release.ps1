@@ -68,6 +68,9 @@ Set-Content -Path (Join-Path $dist "scripts\ReleaseFlag.js") `
 
 # ---------- 3. Asset integrity check ----------
 $scanFiles = @()
+if (Test-Path (Join-Path $dist "index.html")) {
+    $scanFiles += Get-Item (Join-Path $dist "index.html")
+}
 if (Test-Path (Join-Path $dist "character_demo.js")) {
     $scanFiles += Get-Item (Join-Path $dist "character_demo.js")
 }
@@ -107,7 +110,10 @@ foreach ($f in $scanFiles) {
 
 $distFiles = Get-ChildItem $dist -Recurse -File |
     ForEach-Object { $_.FullName.Substring($dist.Length + 1) -replace '\\', '/' }
-$exact = @{}; $lower = @{}
+# MUST be case-sensitive hashtables: PS @{} literal is case-INSENSITIVE by
+# default, which made the exact-match check swallow every case mismatch.
+$exact = New-Object System.Collections.Hashtable
+$lower = New-Object System.Collections.Hashtable
 foreach ($p in $distFiles) { $exact[$p] = $true; $lower[$p.ToLower()] = $p }
 
 $caseErrors = @(); $missing = @()
@@ -164,8 +170,17 @@ if ($fail -eq 0) { Write-Host "Integrity check PASSED" -ForegroundColor Green }
 Stop-Transcript | Out-Null
 
 if ($Zip) {
+    # PS5.1 Compress-Archive writes backslash-separated entry names, which
+    # Linux servers (itch.io) extract as flat files -> nested paths 404.
+    # Write entries manually with spec-compliant forward slashes instead.
     $zipPath = Join-Path $root "BlindDuel_release.zip"
-    Compress-Archive -Path (Join-Path $dist "*") -DestinationPath $zipPath -Force
+    if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+    # bsdtar (Win10 built-in): -a picks zip format from .zip suffix,
+    # always writes spec-compliant forward-slash entry names
+    $tar = Join-Path $env:WINDIR "System32\tar.exe"
+    $names = @(Get-ChildItem $dist | ForEach-Object { $_.Name })
+    & $tar -a -cf $zipPath -C $dist @names
+    if ($LASTEXITCODE -ne 0) { throw "tar.exe failed with exit code $LASTEXITCODE" }
     Write-Host "zip written: $zipPath"
 }
 if ($Serve) {

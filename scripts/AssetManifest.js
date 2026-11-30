@@ -41,7 +41,7 @@ export const ASSET_MANIFEST = {
             swing: "./Art/Sprite/rabble_stick/rabble_stick_swing.json",
             thrust: "./Art/Sprite/rabble_stick/rabble_stick_thrust.json",
             hit: "./Art/Sprite/rabble_stick/rabble_stick_hit.json",
-            dodge: "./Art/Sprite/rabble_stick/rabble_stick_dodge.json",
+            dodge: "./Art/Sprite/rabble_stick/rabble_stick_Dodge.json",
             guard: "./Art/Sprite/rabble_stick/rabble_stick_guard.json",
             clash: "./Art/Sprite/rabble_stick/rabble_stick_clash.json",
             dash: "./Art/Sprite/rabble_stick/rabble_stick_dash.json",
@@ -211,7 +211,7 @@ export const ASSET_MANIFEST = {
         }
     },
     stageMasks: {
-        tavern_indoor: "./Data/StageMask/Tavern_indoorStage.mask.json",
+        tavern_indoor: "./Data/StageMask/Tavern_indoorstage.mask.json",
         tavern_room: "./Data/StageMask/tavern_room.mask.json"
     },
     ui: {
