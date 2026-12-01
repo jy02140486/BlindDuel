@@ -32,7 +32,6 @@ buff
 抽象一个hud类统一管理所有hud元素，目前是耐力条和血条，道具，buff栏
 致命一击时的freeze，尤其man at arms
 hit with move intent would cause pulled forward
-prologue battle2 bgr y 
 ep1_outro.json 为 0 字节空文件（源与 dist 均是），加载必报 JSON.parse 错误——填充内容或让序列加载器容忍空文件跳过（2026-11-30 发现，良性噪音）
 
 Scene.debugLayer.show() 在 Scene.init 无条件执行（原注释写的 Ctrl+Shift+I 与实际不符），菜单/黑屏 overlay 期间调试面板会浮在最上层——改按需开启

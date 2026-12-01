@@ -108,7 +108,7 @@ export const BATTLE_TAVERN_NIGHT_RABBLE = {
         zoomMinDistance: 3.2,
         zoomMaxDistance: 6.4,
         orthoMinWidth: 16,
-        orthoMaxWidth: 28,
+        orthoMaxWidth: 26,
         perspMinDistance: 15,
         perspMaxDistance: 35,
         minCameraHeight: 3.2,
