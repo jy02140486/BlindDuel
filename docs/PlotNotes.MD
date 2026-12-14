@@ -16,7 +16,7 @@ fade in
 char taken by rabble clone sequence
 protagonist wake up found char missing
 
-first fight VS rabble stick at tavern£¨ indoor/ in the field£©
+first fight VS rabble stick at tavernï¿½ï¿½ indoor/ in the fieldï¿½ï¿½
 
 units list 
 rabble stick
@@ -32,12 +32,12 @@ villagers
 
 level 2 riverdale, settlement
 
-beat man at arms on road
-beat crossbowman on road
+beat rabble on camp
+beat crossbowman on camp
 rescue charlotte
-beat cultist at the altar
-cultist head run with relic
 
+beat knight on port
+heal ferryman
 
 
 level 3 port city

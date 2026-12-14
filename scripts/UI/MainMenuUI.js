@@ -1,3 +1,4 @@
+/*
 const HOW_TO_PLAY_COLUMNS = [
     {
         title: "Keyboard",
@@ -23,6 +24,9 @@ const HOW_TO_PLAY_COLUMNS = [
         ],
     },
 ];
+*/
+
+const HOW_TO_PLAY_IMAGE = "./Art/Sprite/UI/ControlLayots.png";
 
 export class MainMenuUI {
     constructor({ onNewGame, onContinue, hasCheckpoint, playClickSound } = {}) {
@@ -84,7 +88,7 @@ export class MainMenuUI {
     }
 
     openHowToPlay() {
-        this._openSubview("How to Play", HOW_TO_PLAY_COLUMNS);
+        this._openSubview("How to Play", [{ image: HOW_TO_PLAY_IMAGE }]);
     }
 
     async openCredits() {
@@ -147,7 +151,13 @@ export class MainMenuUI {
             } else {
                 for (const item of content) {
                     const div = document.createElement("div");
-                    if (typeof item === "object") {
+                    if (item?.image) {
+                        const img = document.createElement("img");
+                        img.src = item.image;
+                        img.alt = title;
+                        img.className = "menu-subview-image";
+                        div.appendChild(img);
+                    } else if (typeof item === "object") {
                         div.className = item.level >= 1 && item.level <= 3
                             ? `menu-md-h${item.level}`
                             : "menu-md-body";
