@@ -120,5 +120,22 @@ export const CombatTuning = {
             delayMaxMs: 100,
             steepness: 10,
         },
+        /** 26.12.14 VFX 表示疲劳计划：呼吸粒子（BreathVfxComponent 消费）
+         *  f = 1 - staminaRatio，全块参数随平滑后 fatigue 0→1 插值，无档位跳变
+         *  粒子外观归 Data/ParticleSystems/Breath.json，本块只描述疲劳→行为映射 */
+        breath: {
+            enabled: true,
+            /** fatigue ≤ 0.3（满状态）不发射；70/30 等视觉阈值留在曲线内部不出接口 */
+            fullThreshold: 0.3,
+            /** 呼吸周期（呼气+停顿）：f=0 时 cycleBaseMs → f=1 时 cycleMinMs */
+            cycleBaseMs: 700,
+            cycleMinMs: 400,
+            /** 每次呼气粒子数：f=0 时 1 → f=1 时 3 */
+            burstMin: 1,
+            burstMax: 3,
+            /** setFatigue 输入的组件内低通系数（参照 CombatPosture decayAlpha，逐 fixedUpdate tick）
+             *  扣费是阶跃（heavy 一次跳 0.25），不平滑会导致喘息一顿一顿 */
+            smoothingAlpha: 0.1,
+        },
     },
 };

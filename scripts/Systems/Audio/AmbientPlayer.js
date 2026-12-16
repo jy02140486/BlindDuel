@@ -47,7 +47,7 @@ export class AmbientPlayer {
             url,
             this._scene,
             () => {
-                sound.isReady = true;
+                sound.__readyFlag = true;
                 console.log('[Ambient sfx] AmbientPlayer onload, id=', id, 'hasPending=', !!sound._pendingPlay);
                 if (sound._pendingPlay) {
                     const p = sound._pendingPlay;
@@ -73,7 +73,7 @@ export class AmbientPlayer {
     stop(id) {
         const entry = this._active.get(id);
         if (!entry) return;
-        console.log('[Ambient sfx] AmbientPlayer.stop, id=', id, 'isReady=', entry.sound.isReady);
+        console.log('[Ambient sfx] AmbientPlayer.stop, id=', id, 'ready=', entry.sound.__readyFlag);
         if (this.onSoundStop) this.onSoundStop(entry.sound);
         try { entry.sound.stop(); } catch (e) {}
         try { entry.sound.dispose(); } catch (e) {}
@@ -90,7 +90,7 @@ export class AmbientPlayer {
         const busVol = this.getBusVolume ? this.getBusVolume("ambient") : 1.0;
         const masterVol = this.getMasterVolume ? this.getMasterVolume() : 1.0;
         for (const [, entry] of this._active) {
-            if (entry.sound.isReady) {
+            if (entry.sound.__readyFlag) {
                 try {
                     entry.sound.setVolume(entry.baseVolume * busVol * masterVol);
                 } catch (e) {}
@@ -102,7 +102,7 @@ export class AmbientPlayer {
         const busVol = this.getBusVolume ? this.getBusVolume("ambient") : 1.0;
         const masterVol = this.getMasterVolume ? this.getMasterVolume() : 1.0;
         const finalVolume = baseVolume * busVol * masterVol;
-        if (sound.isReady) {
+        if (sound.__readyFlag) {
             console.log('[Ambient sfx] _applyPlay immediate, sound ready');
             try {
                 sound.setVolume(finalVolume);

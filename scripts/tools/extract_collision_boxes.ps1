@@ -197,6 +197,8 @@ function Write-ScanCache([string]$pngPath, [string]$cacheType, $frameNames, $fra
 }
 $rootColor = '#7082C1'
 $handColor = '#FF00FF'
+# Breath anchor (mouth): violet, distinct from hand magenta (#FF00FF) on the same RootMotion png
+$breathColor = '#CC00FF'
 # Trail marker points (weapon trail): cyan, no conflict with existing scan colors
 $trailMarkerColor = '#00FFFF'
 $collisionScanDefs = @(
@@ -331,13 +333,24 @@ try {
     }
     $rootAnchor = Extract-Root $rootBmp $fr (Parse-HexColor $rootColor)
     $handAnchor = Extract-Root $rootBmp $fr (Parse-HexColor $handColor)
+    $breathRegions = @(Extract-Regions $rootBmp $fr (Parse-HexColor $breathColor) | Where-Object { $_.Count -ge 1 })
+    if ($breathRegions.Count -gt 1) {
+      Write-Warning ('Frame {0} ({1}) has {2} breath anchors, expected 1' -f $i, $frames[$i].name, $breathRegions.Count)
+    }
+    $breathAnchor = $null
+    if ($breathRegions.Count -ge 1) {
+      $bp = $breathRegions[0]
+      $bsumX = 0.0; $bsumY = 0.0
+      foreach ($p in $bp) { $bsumX += [double]$p.X; $bsumY += [double]$p.Y }
+      $breathAnchor = [pscustomobject]@{ cx = [Math]::Round($bsumX / $bp.Count, 3); cy = [Math]::Round($bsumY / $bp.Count, 3) }
+    }
     $outFrames += [pscustomobject]@{
       frameIndex = $i
       frameName = $frames[$i].name
       frameRect = [pscustomobject]@{ x=$fr.x; y=$fr.y; w=$fr.w; h=$fr.h }
       boxes = $boxes
       trailMarkers = $trailMarkers
-      anchors = [pscustomobject]@{ root = $rootAnchor; hand = $handAnchor }
+      anchors = [pscustomobject]@{ root = $rootAnchor; hand = $handAnchor; breath = $breathAnchor }
     }
   }
   Write-Progress -Activity ('Scanning collider: {0}' -f $AtlasJson) -Completed
@@ -361,6 +374,7 @@ try {
       trailMarkerColor = $trailMarkerColor
       rootColor = $rootColor
       handColor = $handColor
+      breathColor = $breathColor
       colorTolerance = 0
       minPixels = 6
       minRootPixels = 1

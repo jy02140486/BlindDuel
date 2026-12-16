@@ -753,6 +753,7 @@ export class CharacterBase {
         this.rootDebugMesh.setEnabled(value);
         this.collision?.setVisible(value);
         this.trailRenderer?.setDebugVisible?.(value);   // 刀光 debug 采样点随 C 键联动
+        this.breathVfx?.setDebugVisible?.(value);   // 呼吸锚点 debug 点位（X 键全局链路；粒子本身不受控）
     }
 
     queryHint(playerPos) {

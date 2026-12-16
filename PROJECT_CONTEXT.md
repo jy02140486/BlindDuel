@@ -62,7 +62,8 @@ http://127.0.0.1:9000/itch_view.html
 - 投掷组件：`scripts/Components/ThrowComponent.js`（BattleMode 初始化，CombatCharacter 持有引用；原子 ammo/inventory sync；DEBUG_INFINITE_AMMO 正式环境必须 false）
 - 刀光组件：`scripts/Components/TrailRenderer.js`（CombatCharacter 每角色一个复用实例；marker 采样 → 世界空间 ribbon，peek-ahead 最后 marker 帧显示、取样帧结束触发消散；颜色表 `Data/TrailColors.js` 按 attackTrajectory 取色；DEBUG_POINTS 采样点开关 + X 键联动）
   - 结束效果（26.11.1 计划已落地）：逐顶点 alpha（`VertexData.colors` A 通道，只借 alpha 不动色相）= 基础渐变 BASE_ALPHA_ROOT/TIP × 整体系数 GLOBAL_ALPHA × 消散因子；`hide()` 内部改为启动消散——分界线从起点向终点扫除（DISSOLVE_MS=120 / DISSOLVE_FEATHER=0.18，smoothstep 羽化），`CombatCharacter.fixedUpdate` 无条件 `trailRenderer.tick(dtMs)` 推进（非消散直接 return）；新攻击采到 marker 即终止消散清场（E5）
-  - AI 弹药/装配：`BattleDef.combatantConfig[id].throwAmmo`（战斗实例配置，缺省/0 不装配；projectileType 从 stateGraph 首个 throwActive state 派生）；玩家弹药走背包
+  - 呼吸粒子组件：`scripts/Components/BreathVfxComponent.js`（疲劳 diegetic VFX，计划 `plans/26.12.14 vfx表示疲劳计划.MD`；外观归 NPE 图 `Data/ParticleSystems/Breath.json`——尺寸/寿命 = 图内 Lerp(fatigue)，y 速度延迟渐入 = 图内 Gradient(age)，代码逐帧只写 fatigue + breathDir 水平朝向；`CombatTuning.stamina.breath` 仅存玩法语义字段 fullThreshold/cycle/burst/smoothingAlpha（外观参数已归图）；⚠ NPE 重导出丢 texture url 且覆盖手写块，重导后需检查）
+- AI 弹药/装配：`BattleDef.combatantConfig[id].throwAmmo`（战斗实例配置，缺省/0 不装配；projectileType 从 stateGraph 首个 throwActive state 派生）；玩家弹药走背包
 - AI 实例级配置注入：`Scene._buildInstanceAiTuning(entityDef)` 深拷贝全局 AITuning → 深合并 `entityDef.aiTuningOverrides`（叶子键含 defense.bodyReachAllowance/activeBase/reflexMaxMs/retreat.normalThreat、attack.clashSeeker.baseBonus 等；activationThreshold/startupTooLateBase 已于 26.11.2 Step 0 删除，ep1_tavern_hall_night.json 中残留的 `startupTooLateBase` 键已无人读取，可顺手清理）→ 挂载 `entityDef.aiProfile`；`AIController.#extractPostureOverrides` 从实例 tuning 提取 Posture 层 5 attackPreferences/throwPreference/repetitionCostRate/**clashSeekerWeight**/**fatigueAwareness**（疲劳感知：统一疲劳意识周期档位，同时控制攻击资格门与 guard 压制——0=全盲 / 0.5=掷骰周期 / 1.0=全量生效，缺省 1.0；26.11.9 落地）全部走实例 profile 优先 → StateGraph profile 兕底兜底
 - 投掷物结算：`scripts/Systems/ProjectileContactResolver.js`（独立管道，两阶段 Cut First → Hit Second，与 ContactResolver 并行由 CombatSystem 驱动）
 - NPC 控制器：`scripts/Systems/NpcController.js`
@@ -147,6 +148,8 @@ http://127.0.0.1:9000/itch_view.html
    - `#FF0000`：`weaponbox` + `subtype = strong_blade`（强剑身/防御侧，刀背；Manatarms 的 strong_blade 同时也是常驻 shield box）
    - `#E37800`：`weaponbox` + `subtype = weak_blade`（弱剑身/攻击侧，刀刃）
    - `#7082C1`：`root`
+   - `#FF00FF`：`hand` 锚点（与 root 同扫 RootMotion PNG）
+   - `#CC00FF`：breath 锚点（嘴部，与 root/hand 同扫 RootMotion PNG，连通域只取质心，单帧 1 个超过有 WARNING；未画点的 clip 该帧为 null）
    - pushbox 扫描颜色：查 `extract_collision_boxes.ps1` 脚本内 `PushBoxColor` 变量
    - `#00FFFF`：trailmarker（刀光点位，非盒——连通域只输出质心不拟合 OBB，`minPixels=2`，单帧最多 2 个，超过有 WARNING）
 2. 每帧可有多个矩形，导出为 OBB：`cx, cy, w, h, angle`。
@@ -155,7 +158,7 @@ http://127.0.0.1:9000/itch_view.html
 5. 当前扫描脚本会将 `CollisionMask` 与 `RootMotion` 汇总导出为单个 `.collider.json`。
 6. `.collider.json` 中约定：
    - `frames[].boxes[]`：碰撞盒
-   - `frames[].anchors.root`：root 锚点
+   - `frames[].anchors.root`：root 锚点（另有 hand / breath 锚点，同结构 `{cx, cy}`，同扫 RootMotion PNG）
    - `frames[].trailMarkers`：刀光 marker 质心 `[{cx, cy}, ...]`（cx 升序；1 点 = 采样点收尖，2 点 = 连线中点为采样点、连线长度为宽度、连线方向为刃向截面）
    - `source.pushboxSource` / `source.trailMarkerSource`：可选 mask 数据来源溯源（scan=本次实扫 / cache=读 `.scancache` / none=无数据）
    - 可选 mask 缓存文件 `*.scancache`（与 mask PNG 同目录同名）：记录上次扫描结果 + 源 PNG 时间戳 + 帧名单，不入版本库（`.gitignore` 已忽略）

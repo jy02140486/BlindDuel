@@ -422,6 +422,8 @@ export class Scene {
 
     togglePause() {
         this.paused = !this.paused;
+        // 呼吸粒子由 Babylon scene.render 推进，fixedUpdate 早退拦不住它 → 显式下发暂停冻结
+        for (const entity of this.entityPool) entity.breathVfx?.setPaused(this.paused);
         console.log(this.paused ? "Paused" : "Resumed");
     }
 

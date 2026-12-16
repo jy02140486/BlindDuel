@@ -89,10 +89,10 @@ export class MusicPlayer {
         const busVol = this.getBusVolume ? this.getBusVolume("music") : 1.0;
         const masterVol = this.getMasterVolume ? this.getMasterVolume() : 1.0;
         try {
-            if (this._fade.oldSound.isReady) {
+            if (this._fade.oldSound.__readyFlag) {
                 this._fade.oldSound.setVolume(this._fade.oldBaseVolume * busVol * masterVol * (1 - t));
             }
-            if (this._fade.newSound.isReady) {
+            if (this._fade.newSound.__readyFlag) {
                 this._fade.newSound.setVolume(this._fade.newBaseVolume * busVol * masterVol * t);
             }
         } catch (e) {}
@@ -117,7 +117,7 @@ export class MusicPlayer {
         if (!this._current) return;
         const busVol = this.getBusVolume ? this.getBusVolume("music") : 1.0;
         const masterVol = this.getMasterVolume ? this.getMasterVolume() : 1.0;
-        if (this._current.sound.isReady) {
+        if (this._current.sound.__readyFlag) {
             try {
                 this._current.sound.setVolume(this._current.baseVolume * busVol * masterVol);
             } catch (e) {}
@@ -128,7 +128,7 @@ export class MusicPlayer {
         const busVol = this.getBusVolume ? this.getBusVolume("music") : 1.0;
         const masterVol = this.getMasterVolume ? this.getMasterVolume() : 1.0;
         const finalVolume = baseVolume * busVol * masterVol;
-        if (sound.isReady) {
+        if (sound.__readyFlag) {
             try {
                 sound.setVolume(finalVolume);
                 sound.play();
@@ -158,7 +158,7 @@ export class MusicPlayer {
                 def.url,
                 this._scene,
                 () => {
-                    sound.isReady = true;
+                    sound.__readyFlag = true;
                     if (sound._pendingPlay) {
                         const p = sound._pendingPlay;
                         sound._pendingPlay = null;
@@ -173,7 +173,7 @@ export class MusicPlayer {
                 },
                 { autoplay: false, loop: def.loop !== false, spatialSound: false }
             );
-            sound.isReady = false;
+            sound.__readyFlag = false;
         } catch (e) {
             console.warn(`[MusicPlayer] load failed: ${id} (${def.url})\n  message: ${e?.message}\n  stack: ${e?.stack}`, e);
             return null;

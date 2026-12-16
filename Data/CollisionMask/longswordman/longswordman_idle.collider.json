@@ -1,11 +1,12 @@
 ﻿{
     "source":  {
-                   "collisionAtlasJson":  "Data/CollisionMask/longswordman/longswordman_idle.json",
-                   "collisionAtlasPng":  "Data/CollisionMask/longswordman/longswordman_idle.png",
-                   "rootAtlasJson":  "Data/RootMotion/longswordman/longswordman_idle.json",
-                   "rootAtlasPng":  "Data/RootMotion/longswordman/longswordman_idle.png",
-                   "pushboxAtlasJson":  "Data/PushBox/longswordman/longswordman_idle.json",
-                   "pushboxAtlasPng":  "Data/PushBox/longswordman/longswordman_idle.png",
+                   "atlasJson":  "Data/CollisionMask/longswordman/longswordman_idle.json",
+                   "collisionPng":  "Data/CollisionMask/longswordman/longswordman_idle.png",
+                   "rootPng":  "Data/RootMotion/longswordman/longswordman_idle.png",
+                   "pushboxPng":  "Data\\PushBox\\longswordman\\longswordman_idle.png",
+                   "pushboxSource":  "scan",
+                   "trailMarkerPng":  null,
+                   "trailMarkerSource":  "none",
                    "collisionTypeColors":  [
                                                {
                                                    "key":  "hitbox",
@@ -27,11 +28,15 @@
                                                }
                                            ],
                    "pushboxColor":  "#00FF88",
+                   "trailMarkerColor":  "#00FFFF",
                    "rootColor":  "#7082C1",
+                   "handColor":  "#FF00FF",
+                   "breathColor":  "#CC00FF",
                    "colorTolerance":  0,
                    "minPixels":  6,
                    "minRootPixels":  1,
-                   "generatedAtUtc":  "2026-06-26T04:31:48.0641091Z"
+                   "minTrailMarkerPixels":  2,
+                   "generatedAtUtc":  "2026-12-15T02:02:23.5548999Z"
                },
     "frames":  [
                    {
@@ -67,11 +72,19 @@
                                          "pixelCount":  1050
                                      }
                                  ],
+                       "trailMarkers":  [
+
+                                        ],
                        "anchors":  {
                                        "root":  {
                                                     "cx":  38.5,
                                                     "cy":  118.5
-                                                }
+                                                },
+                                       "hand":  null,
+                                       "breath":  {
+                                                      "cx":  51,
+                                                      "cy":  51
+                                                  }
                                    }
                    },
                    {
@@ -107,11 +120,19 @@
                                          "pixelCount":  1050
                                      }
                                  ],
+                       "trailMarkers":  [
+
+                                        ],
                        "anchors":  {
                                        "root":  {
                                                     "cx":  38.5,
                                                     "cy":  118.5
-                                                }
+                                                },
+                                       "hand":  null,
+                                       "breath":  {
+                                                      "cx":  52,
+                                                      "cy":  49
+                                                  }
                                    }
                    }
                ]

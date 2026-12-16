@@ -54,7 +54,7 @@ export class AudioManager {
             this._audioResumeDone = true;
             let replayed = 0;
             for (const [sound, meta] of this._activeSounds) {
-                if (!sound.isReady) continue;
+                if (!sound.__readyFlag) continue;
                 if (!meta || !meta.loop) continue;
                 if (sound.isPlaying) continue;
                 try { sound.play(); replayed++; } catch (e) {}

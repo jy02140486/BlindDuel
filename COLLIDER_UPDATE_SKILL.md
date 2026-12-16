@@ -29,6 +29,8 @@ Data/TrailMarker/{character}/         ← 刀光 marker 遮罩（输入，可选
 Data/CollisionMask/{character}/       ← .collider.json 输出到这里
 ```
 
+> breath 锚点（嘴部 `#CC00FF` 点）直接画在 RootMotion PNG 上，随 `-RootPng` 一起扫描产出 `anchors.breath`，无需单独传参；未画点的 clip 该帧为 `null`。
+
 ### 识别需要处理的 action
 
 进入 `Data/CollisionMask/{character}/`，找到所有 `*.json` 文件，**排除** `*.collider.json`（那是输出），剩下的就是各个 action 的碰撞图集。

@@ -4,6 +4,7 @@ import { CollisionComponent } from "../Components/CollisionComponent.js";
 import { TimeControlComponent } from "../Components/TimeControlComponent.js";
 import { TimeControlSystem } from "../Systems/TimeControlSystem.js";
 import { TrailRenderer } from "../Components/TrailRenderer.js";
+import { BreathVfxComponent } from "../Components/BreathVfxComponent.js";
 import { CombatTuning } from "../../Data/CombatTuning.js";
 
 export class CombatCharacter extends CharacterBase {
@@ -64,6 +65,9 @@ export class CombatCharacter extends CharacterBase {
 
         // TrailRenderer — 刀光组件，每角色一个可复用实例（D5）
         this.trailRenderer = new TrailRenderer(scene, this);
+
+        // BreathVfxComponent — 呼吸粒子（疲劳 diegetic 表达），异步加载失败静默降级
+        this.breathVfx = new BreathVfxComponent(scene, this);
 
         // Feedback Memory: 跟踪攻击命中结果，用于判定 miss
         this._lastAttackHadHit = false;
@@ -314,6 +318,7 @@ export class CombatCharacter extends CharacterBase {
 
         if (this.combat.hp <= 0) {
             this.combat.isDead = true;
+            this.breathVfx?.stopEmission();   // 死亡不走 fatigue 通道：停发射，存量粒子自然消亡
             const deathState = ctx.deathState || this.combat.deathState;
             if (this.hasState(deathState)) {
                 this.enterState(deathState);
@@ -670,6 +675,7 @@ export class CombatCharacter extends CharacterBase {
         this.trailRenderer?.tick(dtMs);   // 刀光消散进度推进（E3）；非消散状态内部直接 return
 
         if (this.combat.isDead) {
+            this.breathVfx?.update(dtMs);   // 死亡后存量粒子继续模拟（stopEmission 已停发射）
             this.animation.fixedUpdate(dtMs);
             const newFrame = this.animation.currentFrameIndex;
             this._applyFrame(newFrame);
@@ -685,6 +691,8 @@ export class CombatCharacter extends CharacterBase {
         const timeControlFrame = this.timeControlSystem.tick(this, dtMs, tickCount);
         const effectiveDeltaMs = timeControlFrame.effectiveDeltaMs;
         this._regenStamina(effectiveDeltaMs);
+        this.breathVfx?.setFatigue(1 - this.staminaRatio);
+        this.breathVfx?.update(effectiveDeltaMs);   // hitstop 时 effectiveDeltaMs=0 → updateSpeed=0 粒子冻结（D6）
         if (this.debugTrace) {
             const impact = this.timeControl.impactContext;
             const impactNextState = impact?.nextState ?? null;
@@ -857,5 +865,10 @@ export class CombatCharacter extends CharacterBase {
         } else {
             pos.y += (this._battleYMax - pos.y) * blend;
         }
+    }
+
+    dispose() {
+        this.breathVfx?.dispose();
+        super.dispose();
     }
 }
