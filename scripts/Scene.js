@@ -358,6 +358,8 @@ export class Scene {
             }
         }
         this.sceneVisualSystem?.setDebugVisible?.(v);
+        // 耐力条（BattleMode 持有的头顶条）同受 X 键控制：疲劳表达已归呼吸粒子，耐力条降级为 debug 可视化
+        this.battleMode?.setDebugVisible?.(v);
     }
 
     _applySceneAmbient(sceneDef) {

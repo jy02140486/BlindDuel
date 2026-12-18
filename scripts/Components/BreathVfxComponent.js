@@ -103,7 +103,8 @@ export class BreathVfxComponent {
         const burst = Math.round(st.burstMin + (st.burstMax - st.burstMin) * t);
 
         // 按名写 NPE userdefine 块：fatigue 驱动图内 Lerp（尺寸/寿命外观映射归 Breath.json），breathDir 只管水平朝向（y 延迟渐入在图内 Gradient）
-        const face = this.character?.facing ?? 1;
+        // 视觉朝向 = 镜像翻转(facing) × 素材朝向(artFacing)；素材朝左的角色 facing 恒 1，不乘 artFacing 会朝世界 +X 喷
+        const face = (this.character?.facing ?? 1) * (this.character?.artFacing ?? 1);
         const velX = this._blocks.velX?.value ?? 0.4;
         if (this._dirVec?.set) {
             this._dirVec.set(face * velX, 0, 0);

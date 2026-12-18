@@ -4,7 +4,7 @@
                    "collisionPng":  "Data/CollisionMask/rabble_stick/rabble_stick_clash.png",
                    "rootPng":  "Data/RootMotion/rabble_stick/rabble_stick_clash.png",
                    "pushboxPng":  "Data/PushBox/rabble_stick/rabble_stick_clash.png",
-                   "pushboxSource":  "scan",
+                   "pushboxSource":  "cache",
                    "trailMarkerPng":  null,
                    "trailMarkerSource":  "none",
                    "collisionTypeColors":  [
@@ -31,11 +31,12 @@
                    "trailMarkerColor":  "#00FFFF",
                    "rootColor":  "#7082C1",
                    "handColor":  "#FF00FF",
+                   "breathColor":  "#CC00FF",
                    "colorTolerance":  0,
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-29T06:01:46.4675352Z"
+                   "generatedAtUtc":  "2026-12-17T01:58:24.8645379Z"
                },
     "frames":  [
                    {
@@ -90,7 +91,8 @@
                                                     "cx":  103.5,
                                                     "cy":  136.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    },
                    {
@@ -145,7 +147,8 @@
                                                     "cx":  100.5,
                                                     "cy":  138.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    }
                ]

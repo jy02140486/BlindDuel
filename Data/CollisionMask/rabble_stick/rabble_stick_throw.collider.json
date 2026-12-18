@@ -31,11 +31,12 @@
                    "trailMarkerColor":  "#00FFFF",
                    "rootColor":  "#7082C1",
                    "handColor":  "#FF00FF",
+                   "breathColor":  "#CC00FF",
                    "colorTolerance":  0,
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-29T06:09:26.0726188Z"
+                   "generatedAtUtc":  "2026-12-17T02:05:48.5286179Z"
                },
     "frames":  [
                    {
@@ -79,7 +80,8 @@
                                                     "cx":  88.752,
                                                     "cy":  119.614
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    },
                    {
@@ -126,7 +128,8 @@
                                        "hand":  {
                                                     "cx":  59,
                                                     "cy":  122
-                                                }
+                                                },
+                                       "breath":  null
                                    }
                    },
                    {
@@ -173,7 +176,8 @@
                                        "hand":  {
                                                     "cx":  107,
                                                     "cy":  70
-                                                }
+                                                },
+                                       "breath":  null
                                    }
                    },
                    {
@@ -220,7 +224,8 @@
                                        "hand":  {
                                                     "cx":  166,
                                                     "cy":  34
-                                                }
+                                                },
+                                       "breath":  null
                                    }
                    },
                    {
@@ -267,7 +272,8 @@
                                        "hand":  {
                                                     "cx":  54,
                                                     "cy":  42
-                                                }
+                                                },
+                                       "breath":  null
                                    }
                    },
                    {
@@ -311,7 +317,8 @@
                                                     "cx":  88.752,
                                                     "cy":  119.614
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    },
                    {
@@ -355,7 +362,8 @@
                                                     "cx":  88.752,
                                                     "cy":  119.614
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    }
                ]

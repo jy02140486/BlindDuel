@@ -1,12 +1,12 @@
 ﻿{
     "source":  {
-                   "atlasJson":  ".\\Data\\CollisionMask\\rabble_stick\\rabble_stick_dash.json",
-                   "collisionPng":  ".\\Data\\CollisionMask\\rabble_stick\\rabble_stick_dash.png",
-                   "rootPng":  ".\\Data\\RootMotion\\rabble_stick\\rabble_stick_dash.png",
+                   "atlasJson":  "Data/CollisionMask/rabble_stick/rabble_stick_dash.json",
+                   "collisionPng":  "Data/CollisionMask/rabble_stick/rabble_stick_dash.png",
+                   "rootPng":  "Data/RootMotion/rabble_stick/rabble_stick_dash.png",
                    "pushboxPng":  "Data/PushBox/rabble_stick/rabble_stick_dash.png",
-                   "pushboxSource":  "scan",
+                   "pushboxSource":  "cache",
                    "trailMarkerPng":  ".\\Data\\TrailMarker\\rabblestick\\rabble_stick_dash.png",
-                   "trailMarkerSource":  "scan",
+                   "trailMarkerSource":  "cache",
                    "collisionTypeColors":  [
                                                {
                                                    "key":  "hitbox",
@@ -31,11 +31,12 @@
                    "trailMarkerColor":  "#00FFFF",
                    "rootColor":  "#7082C1",
                    "handColor":  "#FF00FF",
+                   "breathColor":  "#CC00FF",
                    "colorTolerance":  0,
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-12T16:49:50.3732055Z"
+                   "generatedAtUtc":  "2026-12-17T01:59:27.3147312Z"
                },
     "frames":  [
                    {
@@ -90,7 +91,8 @@
                                                     "cx":  84.5,
                                                     "cy":  121.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    },
                    {
@@ -138,21 +140,15 @@
                                      }
                                  ],
                        "trailMarkers":  [
-                                            {
-                                                "cx":  109.5,
-                                                "cy":  88.5
-                                            },
-                                            {
-                                                "cx":  110.5,
-                                                "cy":  69.5
-                                            }
+
                                         ],
                        "anchors":  {
                                        "root":  {
                                                     "cx":  84.5,
                                                     "cy":  121.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    },
                    {
@@ -200,21 +196,15 @@
                                      }
                                  ],
                        "trailMarkers":  [
-                                            {
-                                                "cx":  66.5,
-                                                "cy":  93.5
-                                            },
-                                            {
-                                                "cx":  68.5,
-                                                "cy":  41.5
-                                            }
+
                                         ],
                        "anchors":  {
                                        "root":  {
                                                     "cx":  86.5,
                                                     "cy":  121.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    },
                    {
@@ -262,21 +252,15 @@
                                      }
                                  ],
                        "trailMarkers":  [
-                                            {
-                                                "cx":  35.5,
-                                                "cy":  89.5
-                                            },
-                                            {
-                                                "cx":  35.5,
-                                                "cy":  46.5
-                                            }
+
                                         ],
                        "anchors":  {
                                        "root":  {
                                                     "cx":  86.5,
                                                     "cy":  121.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    },
                    {
@@ -320,7 +304,8 @@
                                                     "cx":  86.5,
                                                     "cy":  121.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  null
                                    }
                    }
                ]

@@ -4,7 +4,7 @@
                    "collisionPng":  "Data/CollisionMask/rabble_stick/rabble_stick_idle.png",
                    "rootPng":  "Data/RootMotion/rabble_stick/rabble_stick_idle.png",
                    "pushboxPng":  "Data/PushBox/rabble_stick/rabble_stick_idle.png",
-                   "pushboxSource":  "scan",
+                   "pushboxSource":  "cache",
                    "trailMarkerPng":  null,
                    "trailMarkerSource":  "none",
                    "collisionTypeColors":  [
@@ -31,11 +31,12 @@
                    "trailMarkerColor":  "#00FFFF",
                    "rootColor":  "#7082C1",
                    "handColor":  "#FF00FF",
+                   "breathColor":  "#CC00FF",
                    "colorTolerance":  0,
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-29T05:24:20.3104293Z"
+                   "generatedAtUtc":  "2026-12-17T02:02:10.2479722Z"
                },
     "frames":  [
                    {
@@ -76,10 +77,14 @@
                                         ],
                        "anchors":  {
                                        "root":  {
-                                                    "cx":  89.5,
+                                                    "cx":  87.5,
                                                     "cy":  119.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  {
+                                                      "cx":  77,
+                                                      "cy":  53
+                                                  }
                                    }
                    },
                    {
@@ -120,10 +125,14 @@
                                         ],
                        "anchors":  {
                                        "root":  {
-                                                    "cx":  89.5,
+                                                    "cx":  87.5,
                                                     "cy":  119.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  {
+                                                      "cx":  76,
+                                                      "cy":  52
+                                                  }
                                    }
                    }
                ]

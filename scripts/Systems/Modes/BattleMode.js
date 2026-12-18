@@ -13,6 +13,14 @@ export class BattleMode extends BaseMode {
         super("battle", context);
         // BattleSession 生命周期槽位（active）：enter({ session }) 时设置，exit 时置 null
         this._activeSession = null;
+        // 耐力条归 X 键 debug 链路（Scene._applyDebugVisible 下发）
+        this._debugVisible = true;
+    }
+
+    setDebugVisible(visible) {
+        this._debugVisible = !!visible;
+        this._staminaBar?.setVisible(this._debugVisible);
+        this._oppStaminaBar?.setVisible(this._debugVisible);
     }
 
     enter(payload) {
@@ -214,7 +222,9 @@ export class BattleMode extends BaseMode {
         }
         if (!character || !character.combat || character.isDead) return null;
         if (CombatTuning.stamina.enabled === false) return null;
-        return new StaminaBar(character, { mirrored });
+        bar = new StaminaBar(character, { mirrored });
+        bar.setVisible(this._debugVisible);
+        return bar;
     }
 
     fixedUpdate(dtMs, tickCount) {

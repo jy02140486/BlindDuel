@@ -4,7 +4,7 @@
                    "collisionPng":  "Data/CollisionMask/rabble_stick/rabble_stick_move.png",
                    "rootPng":  "Data/RootMotion/rabble_stick/rabble_stick_move.png",
                    "pushboxPng":  "Data/PushBox/rabble_stick/rabble_stick_move.png",
-                   "pushboxSource":  "scan",
+                   "pushboxSource":  "cache",
                    "trailMarkerPng":  null,
                    "trailMarkerSource":  "none",
                    "collisionTypeColors":  [
@@ -31,11 +31,12 @@
                    "trailMarkerColor":  "#00FFFF",
                    "rootColor":  "#7082C1",
                    "handColor":  "#FF00FF",
+                   "breathColor":  "#CC00FF",
                    "colorTolerance":  0,
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-11-29T05:23:59.6079465Z"
+                   "generatedAtUtc":  "2026-12-17T02:02:31.8543042Z"
                },
     "frames":  [
                    {
@@ -76,10 +77,14 @@
                                         ],
                        "anchors":  {
                                        "root":  {
-                                                    "cx":  87.5,
-                                                    "cy":  119.5
+                                                    "cx":  88.752,
+                                                    "cy":  119.614
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  {
+                                                      "cx":  77.5,
+                                                      "cy":  54.5
+                                                  }
                                    }
                    },
                    {
@@ -123,7 +128,11 @@
                                                     "cx":  87.5,
                                                     "cy":  119.5
                                                 },
-                                       "hand":  null
+                                       "hand":  null,
+                                       "breath":  {
+                                                      "cx":  76.5,
+                                                      "cy":  50.5
+                                                  }
                                    }
                    }
                ]

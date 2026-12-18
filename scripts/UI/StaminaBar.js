@@ -11,6 +11,7 @@ export class StaminaBar {
     constructor(character, options = {}) {
         this.character = character;
         this.mirrored = options.mirrored === true;
+        this._debugVisible = true;   // X 键全局 debug 链路（疲劳已由呼吸粒子 diegetic 表达，耐力条降级为 debug 可视化）
 
         this.track = document.createElement("div");
         this.track.className = "stamina-bar-track";
@@ -24,9 +25,14 @@ export class StaminaBar {
         document.body.appendChild(this.track);
     }
 
+    setVisible(visible) {
+        this._debugVisible = !!visible;
+        if (!this._debugVisible) this.track.style.display = "none";
+    }
+
     update() {
         const c = this.character;
-        if (!c || !c.combat || c.isDead) {
+        if (!c || !c.combat || c.isDead || !this._debugVisible) {
             this.track.style.display = "none";
             return;
         }

@@ -31,6 +31,9 @@ export class CombatCharacter extends CharacterBase {
 
         super(scene, config);
 
+        // artFacing：素材原始朝向（+1 朝右 / -1 朝左），锚点像素坐标已含朝向，只有 breathDir 这类世界方向需要再乘
+        this.artFacing = config.artFacing ?? 1;
+
         this.collision.rootNode = this.root;
         for (const mesh of this.collision.debugMeshesById.values()) {
             mesh.parent = this.root;
