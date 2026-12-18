@@ -245,6 +245,9 @@ export class ExploreMode extends BaseMode {
                 arrow.setAnchor(hint.anchor);
                 arrow.setVisible(true);
                 arrow.tick(dtMs);
+            } else if (source.isHintIdleVisible?.()) {
+                arrow.setAnchor(source.getHintAnchor());
+                arrow.setVisible(true);
             } else {
                 arrow.setVisible(false);
             }

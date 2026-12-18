@@ -264,7 +264,8 @@
             "debugColor": [1, 0.5, 0],
             "debugVisible": true,
             "arrow": {
-                "enabled": true,           
+                "enabled": true,
+                "idleVisible": true,
                 "edge": "right",         
                 "direction": "right",         
                 "offset": 0.3,            

@@ -148,6 +148,7 @@
             "debugVisible": true,
             "arrow": {
                 "enabled": true,
+                "idleVisible": true,
                 "edge": "top",
                 "direction": "up",
                 "offset": 0.3,
@@ -166,6 +167,7 @@
             "debugVisible": true,
             "arrow": {
                 "enabled": true,
+                "idleVisible": true,
                 "edge": "left",
                 "direction": "left",
                 "offset": 0.3,

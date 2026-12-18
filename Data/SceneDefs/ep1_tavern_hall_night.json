@@ -86,6 +86,7 @@
             "debugVisible": true,
             "arrow": {
                 "enabled": true,
+                "idleVisible": true,
                 "edge": "top",
                 "direction": "up",
                 "offset": 0.3,

@@ -22,6 +22,7 @@ export class AABBTrigger {
         this.debugMesh.setEnabled(options.debugVisible || false);
 
         this._hintArrow = null;
+        this._hintIdleVisible = false;
     }
 
     #createDebugMaterial(color) {
@@ -91,6 +92,7 @@ export class AABBTrigger {
             this._hintArrow = null;
         }
         this._hintArrow = new ArrowIndicator(this.scene, config);
+        this._hintIdleVisible = config.idleVisible ?? false;
         this._hintConfig = {
             edge: config.edge ?? "bottom",
             offset: config.offset ?? 0.3
@@ -108,6 +110,14 @@ export class AABBTrigger {
         } else {
             this._hintArrow.setVisible(false);
         }
+    }
+
+    isHintIdleVisible() {
+        return this._enabled && !this.triggered && this._hintIdleVisible;
+    }
+
+    getHintAnchor() {
+        return this._hintAnchor;
     }
 
     disposeArrow() {
