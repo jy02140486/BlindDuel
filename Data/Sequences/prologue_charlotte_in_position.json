@@ -8,11 +8,11 @@
       "binding": { "actorId": "companion" },
       "channel": "movement",
       "clips": [
-        { "type": "callback", "atMs": 0, "fn": "enterCompanionIdle" },
         { "type": "command", "atMs": 0, "command": "walk" },
         { "type": "faceWorldX", "atMs": 0, "direction": 1 },
-        { "type": "moveActorTo", "startMs": 0, "durationMs": 2000, "x": -23.75, "y": 0.24 },
-        { "type": "command", "atMs": 2100, "command": "idle" }
+        { "type": "moveActorTo", "startMs": 0, "durationMs": 2000, "x": -24, "y": 0.264 },
+        { "type": "faceWorldX", "atMs": 2100, "direction": -1 },
+        { "type": "callback", "atMs": 2100, "fn": "enterCompanionIdle" }
       ]
     }
   ]

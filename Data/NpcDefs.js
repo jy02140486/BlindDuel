@@ -5,7 +5,7 @@ export const NPC_DEFS = {
         idle: {
             clip: "observe",
             clipMap: [
-                { if: { scenarioMin: 103, scenarioMax: 104 }, clip: "observe" },
+                { if: { scenarioMin: 102, scenarioMax: 104 }, clip: "observe" },
                 { if: {}, clip: "idle" }
             ]
         },
