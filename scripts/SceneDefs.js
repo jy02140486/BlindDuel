@@ -297,7 +297,7 @@ export const BATTLE_FIELD_2 = {
     id: "battle_field_2",
     combatants: ["hero", "enemy_1"],
     combatantConfig: {
-        enemy_1: { throwAmmo: 0, maxHp: 6 },
+        enemy_1: { throwAmmo: 0, maxHp: 8 },
     },
     stageBounds: { minX: -6, maxX: 12, minY: -4.85, maxY: -4.75 },
     battleYBaseline: -4.8,

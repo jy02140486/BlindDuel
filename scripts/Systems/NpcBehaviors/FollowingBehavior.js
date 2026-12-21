@@ -39,8 +39,8 @@ export class FollowingBehavior extends NpcBehavior {
             followGain: 5.0,
 
             // speed range (world units / second)
-            speedMin: 0.77,
-            speedMax: 1.87,
+            speedMin: 1.4,
+            speedMax: 2.87,
 
             // force weights for Steering synthesis (intent = follow*w + separation*w)
             // Larger followWeight → stronger tracking; Larger separationWeight →
