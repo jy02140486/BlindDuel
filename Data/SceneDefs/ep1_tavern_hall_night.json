@@ -95,6 +95,25 @@
             }
         },
         {
+            "type": "sceneSwitch",
+            "id": "enter_tavern_room",
+            "pos": [-5.91, -2.81, 0],
+            "size": [2, 2, 2],
+            "targetScene": "ep1_tavern_room",
+            "targetSpawn": "room_right",
+            "debugColor": [1, 0.5, 0],
+            "debugVisible": true,
+            "arrow": {
+                "enabled": true,
+                "idleVisible": true,
+                "edge": "left",
+                "direction": "left",
+                "offset": 0.3,
+                "scale": 0.4,
+                "frameMs": 250
+            }
+        },
+        {
             "type": "battle",
             "id": "bt_field_2",
             "pos": [-3, -2.90, 0],
