@@ -414,7 +414,7 @@ export const PROLOGUE_BATTLE_TUTOR = {
     id: "prologue_battle_tutor",
     combatants: ["hero", "rabble_tutor"],
     combatantConfig: {
-        rabble_tutor: { throwAmmo: 0, maxHp: 3 }, // 教学战不启用投掷能力，聚焦近身 guard 引导
+        rabble_tutor: { throwAmmo: 0, maxHp: 5 }, // 教学战不启用投掷能力，聚焦近身 guard 引导
     },
     stageBounds: { minX: -32, maxX: -19, minY: -0.05, maxY: 0.05 },
     battleYBaseline: 0,

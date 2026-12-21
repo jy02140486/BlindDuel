@@ -37,10 +37,6 @@ ep1_outro.json 为 0 字节空文件（源与 dist 均是），加载必报 JSON
 Scene.debugLayer.show() 在 Scene.init 无条件执行（原注释写的 Ctrl+Shift+I 与实际不符），菜单/黑屏 overlay 期间调试面板会浮在最上层——改按需开启
 UI 控件统一 Widget 基类：show/hide/dispose 生命周期协议统一（EndingOverlay 已是雏形），GameFlowManager._setHudVisible 手摤 id 列表为临时方案，与上面「抽象 hud 类」一起做
 
-导入agentMD
-耐力条移入debugvisual，哈气效果表示疲劳，参考王国
-加快一点移动，战斗时能够更主动调整距离
-
 tavern scene visual
 prediction accuracy declined on far dist
   ↳ 2026-10-30 排查拆解为三个独立问题：① cut 贴脸死区（已修：#scoreCutForProjectile distanceAlignment 带状判据 [minReach,maxReach]，weaponbox 只存在于外侧带而非 0~maxReach 实心圆）；② reactive dodge 过早窗口（tti 超出 dodge 时长很多时 early-decay 段仍拿分 → 提前 commit 动作结束弹才到；候选修法：dodgeTooEarlySpan 收窄或 hold 等待保底）；③ preemptive 距离预测未扣 releaseRemaining（windup 早段触发时 projectile 位置算得偏近最多 speed×releaseRemaining）
