@@ -4,6 +4,7 @@ export class InputSystem {
         this.actionListeners = new Set();
         this.debugEnabled = options.debugEnabled ?? true;
         this.debugPanel = this.debugEnabled ? this.#createDebugPanel() : null;
+        this.#logEnvironment();
 
         this.keyboard = {
             w: false,
@@ -47,10 +48,12 @@ export class InputSystem {
             this.gamepad.connected = true;
             this.gamepad.id = pad?.id ?? "unknown";
             this.gamepad.index = typeof pad?.index === "number" ? pad.index : 0;
+            console.info(`[Input] gamepadconnected: index=${this.gamepad.index} id="${this.gamepad.id}"`);
         };
         this._onGamepadDisconnected = (event) => {
             const padIndex = typeof event?.gamepad?.index === "number" ? event.gamepad.index : this.gamepad.index;
             if (padIndex === this.gamepad.index) {
+                console.info(`[Input] gamepaddisconnected: index=${padIndex}`);
                 this.#resetGamepadState();
             }
         };
@@ -59,6 +62,29 @@ export class InputSystem {
         window.addEventListener("keyup", this._onKeyUp);
         window.addEventListener("gamepadconnected", this._onGamepadConnected);
         window.addEventListener("gamepaddisconnected", this._onGamepadDisconnected);
+    }
+
+    #logEnvironment() {
+        const hasApi = typeof navigator.getGamepads === "function";
+        const secure = window.isSecureContext === true;
+        console.info(`[Input] env: getGamepads=${hasApi ? "available" : "MISSING"} secureContext=${secure}`);
+        if (!hasApi) {
+            console.warn("[Input] Gamepad API unavailable in this browser context (insecure origin or unsupported browser)");
+        }
+    }
+
+    #logGamepadPollState(connectedPad) {
+        if (!connectedPad) {
+            if (this._padPollState !== "none") {
+                this._padPollState = "none";
+                console.info("[Input] poll: no gamepad detected (waiting for button press / focus)");
+            }
+            return;
+        }
+        if (this._padPollState !== connectedPad.index) {
+            this._padPollState = connectedPad.index;
+            console.info(`[Input] poll: detected pad index=${connectedPad.index} id="${connectedPad.id || "unknown"}" mapping=${connectedPad.mapping || "none"}`);
+        }
     }
 
     #setKeyState(event, isDown) {
@@ -188,6 +214,7 @@ export class InputSystem {
 
         const pads = navigator.getGamepads ? navigator.getGamepads() : [];
         const connectedPad = Array.from(pads || []).find((pad) => pad && pad.connected);
+        this.#logGamepadPollState(connectedPad);
 
         if (!connectedPad) {
             this.#resetGamepadState();
