@@ -198,7 +198,7 @@ export const BATTLE_TAVERN_NIGHT_MANATARMS = {
     combatantConfig: {
         enemy_2: { throwAmmo: 0, maxHp: 10 },
     },
-    stageBounds: { minX: -9, maxX: 7, minY: -0.85, maxY: -0.65 },
+    stageBounds: { minX: -14, maxX: 2.2, minY: -0.85, maxY: -0.65 },
     battleYBaseline: -0.76,
     onVictory: {
         scenario: SCENARIO.EP1_TAVERN_NIGHT_VICTORY,
