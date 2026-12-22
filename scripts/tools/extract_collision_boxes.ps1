@@ -330,6 +330,12 @@ try {
       if ($trailMarkers.Count -gt 2) {
         Write-Warning ('Frame {0} ({1}) has {2} trail markers, expected at most 2' -f $i, $frames[$i].name, $trailMarkers.Count)
       }
+      $trailMarkerScanFrames += [pscustomobject]@{ frameIndex = $i; frameName = $frames[$i].name; markers = $trailMarkers }
+    } elseif ($trailMarkerCacheData) {
+      $cachedMarkerFrames = @($trailMarkerCacheData.frames)
+      if ($i -lt $cachedMarkerFrames.Count) {
+        $trailMarkers = @($cachedMarkerFrames[$i].markers | Where-Object { $_ })
+      }
     }
     $rootAnchor = Extract-Root $rootBmp $fr (Parse-HexColor $rootColor)
     $handAnchor = Extract-Root $rootBmp $fr (Parse-HexColor $handColor)

@@ -6,7 +6,7 @@
                    "pushboxPng":  "Data/PushBox/rabble_stick/rabble_stick_thrust.png",
                    "pushboxSource":  "cache",
                    "trailMarkerPng":  "Data/TrailMarker/rabblestick/rabble_stick_thrust.png",
-                   "trailMarkerSource":  "cache",
+                   "trailMarkerSource":  "scan",
                    "collisionTypeColors":  [
                                                {
                                                    "key":  "hitbox",
@@ -36,7 +36,7 @@
                    "minPixels":  6,
                    "minRootPixels":  1,
                    "minTrailMarkerPixels":  2,
-                   "generatedAtUtc":  "2026-12-17T02:06:43.6218763Z"
+                   "generatedAtUtc":  "2026-12-22T02:26:37.8553562Z"
                },
     "frames":  [
                    {
@@ -140,7 +140,10 @@
                                      }
                                  ],
                        "trailMarkers":  [
-
+                                            {
+                                                "cx":  123.5,
+                                                "cy":  82.5
+                                            }
                                         ],
                        "anchors":  {
                                        "root":  {
@@ -207,7 +210,14 @@
                                      }
                                  ],
                        "trailMarkers":  [
-
+                                            {
+                                                "cx":  25.5,
+                                                "cy":  78.5
+                                            },
+                                            {
+                                                "cx":  25.5,
+                                                "cy":  67.5
+                                            }
                                         ],
                        "anchors":  {
                                        "root":  {
