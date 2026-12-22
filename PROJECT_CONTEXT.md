@@ -50,7 +50,7 @@ http://127.0.0.1:9000/itch_view.html
 - Rabble Stick 状态图：`Data/StateGraphDef/RabbleStick.json`
 - Merchant 状态图：`Data/StateGraphDef/Merchant.json`
 - 战斗接触解析：`scripts/Systems/ContactResolver.js`（三阶段判定：hitbox→weaponbox 武器侧判定→shield 判定与破盾路径；guardType="shield" 时 heavy slash → shieldBroken 触发 stunned 硬直，其他攻击被挡；Phase 1 attack-vs-attack clash 判定（拼刀）由 AI Clash Seeker 决策层主动触发——AI 选 heavy 攻击 intercept opp.startup，规则层按 weight 比较出 clash_tie / clash_lose。debug 日志统一走 `this.#trace()` 受 `debugTrace` 开关（默认 false）控制，不裸奔）
-- 战斗系统编排：`scripts/Systems/CombatSystem.js`（合并驱动 ContactResolver + ProjectileContactResolver 两条管道；耐力系统消费点：#dispatchOutcomes 处 attacker outcome 追加扣费 + defender 防御成功回补，均经 CombatCharacter 统一入口）
+- 战斗系统编排：`scripts/Systems/CombatSystem.js`（合并驱动 ContactResolver + ProjectileContactResolver 两条管道；耐力系统消费点：#dispatchOutcomes 处 attacker outcome 追加扣费 + defender 防御成功回补，均经 CombatCharacter 统一入口；P2-hit 命中时 `debugTrace` 门控下发 `debugHitFreeze` effect（两盒世界空间几何快照），`_spawnDebugHitFreeze` 生成白描边冻结快照（2s 自动销毁、随 X 键显隐），用于诊断判定与视觉不一致）
 - 战斗调参配置：`Data/CombatTuning.js`（全局战斗数值，含 `hit.damageByWeight` 轻重击兑底伤害表——招式级 `attackDamage` 在 StateGraphDef 攻击态覆盖（如 nachschlag = 3；reverse_quart 无覆写按 light 兑底，26.11.25 D4 最终修正）+ `stamina` 配置块：enabled 总开关 / maxStamina / 基础与 outcome 消耗表 / 恢复速率 / 减速上限 / dodgeScaleFloor / successRefunds 回补表 / attackGate 攻击资格门开关 / fatigueReaction 疲劳反应延迟（defense commit pending 锁存，26.11.26）；耐力系统规则详见 `docs/战斗规则说明.MD` §十，计划见 `plans/26.11.6 疲劳度计划.MD` 与 `plans/26.11.9 AI进攻决策引入耐力计划.MD`）
 - AI 系统（四层分离架构 + Phase 5 统一预测层 `predictedOpponentEvents[]`，events 驱动 attack/defense/positioning 评分，含投掷物防御 reactive + preemptive 双路径与进攻性 throw 候选 #scoreThrow；positioning 锚点 `#getIdealEffReach` 中位数替代 maxEffReach 缩窄 hold 区间，holdScore 封顶 attackMultiplier，holdTimeout 强制打破 opp idle 防御型角色无限 hold 僵局；26.11.2 修复计划落地：防御可达性门（物理射程口径 `(maxReach+前冲位移+bodyReachAllowance)×1.05` 远端 + minR 近端死区 + 自身 closure 闭合法则）、committedScoreThreshold 仲裁（committed 候选过阈值才留池，运行时按角色 attack.baseWeight 量纲归一化）、holdTimeout 周期化（超时同时重置计时 + minHoldPeriodMs 下限）、近距 attack 衰减 + retreat 中间档 + 失败驱动脱离（#attackFailBudget 预算制 + 锁存 + posture.attackMultiplier 插值退离线）、dodge i-frame 资格门（escapeLatency vs timeUntilHit），详见 `docs/AI系统说明.MD` 与 `plans/26.11.2 AI问题修复计划.MD`）：
   - 主决策器：`scripts/Systems/AI/AIController.js`（#scoreAttack/#scoreDefense/#scorePositioning + #evaluateProjectileDefense/#findBestSlashForProjectile/#scoreCutForProjectile/#scoreDodgeForProjectile/#computeTimingAlignment + #getIdealEffReach/#getMaxHoldMs hold 超时机制 + #attackFailBudget 失败驱动脱离 + dodge i-frame 资格门 + #getFatigueReactionDelayMs 疲劳反应延迟 + #pendingDefense defense commit 锁存（26.11.26）+ #updateFatigueCycle 低耐力恢复倾向 _fatiguePosBias（hold/retreat bias + holdTimeout 恢复期豁免，26.11.27）+ #scoreAttack thresholdRelief 锚点错位补偿（26.11.27））
@@ -152,7 +152,7 @@ http://127.0.0.1:9000/itch_view.html
    - `#CC00FF`：breath 锚点（嘴部，与 root/hand 同扫 RootMotion PNG，连通域只取质心，单帧 1 个超过有 WARNING；未画点的 clip 该帧为 null）
    - pushbox 扫描颜色：查 `extract_collision_boxes.ps1` 脚本内 `PushBoxColor` 变量
    - `#00FFFF`：trailmarker（刀光点位，非盒——连通域只输出质心不拟合 OBB，`minPixels=2`，单帧最多 2 个，超过有 WARNING）
-2. 每帧可有多个矩形，导出为 OBB：`cx, cy, w, h, angle`。
+2. 每帧可有多个矩形，导出为 OBB：`cx, cy, w, h, angle`。⚠ `angle` 为像素空间约定（y 向下），任何世界空间消费（SAT 判定 / 渲染 rotation.z / 投影计算）必须取负，否则斜置盒被镜像（26.12.22 假阳性命中根因）
 3. 跨帧 `id` 采用跟踪分配（位置连续性优先，尺寸变化允许）。
 4. 碰撞盒厚度约定：`40`（2D 数据无厚度，先固定）。
 5. 当前扫描脚本会将 `CollisionMask` 与 `RootMotion` 汇总导出为单个 `.collider.json`。
@@ -170,14 +170,14 @@ http://127.0.0.1:9000/itch_view.html
 1. LibreSprite 1.1-dev 不便直接写文本标签，当前主要走"颜色 + 几何扫描 + 外置 JSON"方案。
 2. 若同帧多个矩形相互接触/重叠，会在连通域阶段被合并，需要绘制时留间隔。
 3. 直接执行 `.ps1` 可能被本机 PowerShell `ExecutionPolicy` 拦截；必要时可通过 `powershell -ExecutionPolicy Bypass -File ...` 运行离线扫描脚本。
-4. `weaponbox` 的 debug 显示由 `CollisionComponent` 负责；`root` 点的 debug 显示由 `Character` 负责，二者统一跟随 `X` 键显隐（`Scene._applyDebugVisible` 统一下发，刀光 debug 采样点同链路联动）。
+4. `weaponbox` 的 debug 显示由 `CollisionComponent` 负责；`root` 点的 debug 显示由 `Character` 负责，二者统一跟随 `X` 键显隐（`Scene._applyDebugVisible` 统一下发，刀光 debug 采样点、P2-hit 冻结快照（`CombatSystem.setDebugHitFreezeVisible`）同链路联动）。
 5. 当前项目尚未在 sprite 资源中增加额外"方向数据"字段；阶段性约定建议以运行时 `facing` 为主，默认资源原始朝向视为"面向右"，左向优先通过镜像获得。
 6. PowerShell 脚本需兼容 Windows 自带的 PowerShell 5.x：
    - 不支持 `?.` null 条件运算符（PS7+ 语法），需用 `if ($x) { ... $x.Prop }` 等价实现
    - 不支持 `::new()` 直接调用（部分场景），优先用 `New-Object`
    - UTF-8 无 BOM 的中文注释会被 PS5 按 GBK 解码导致乱码，跨版本脚本统一用英文注释
    - 运行指令：`powershell -ExecutionPolicy Bypass -File xxx.ps1 [args]`
-6. `ContactResolver` 当前碰撞判定使用 AABB 简化（忽略 OBB 旋转角），属于原型阶段实现。
+6. `ContactResolver` / `ProjectileContactResolver` 碰撞判定为 2D OBB SAT（含旋转角）。⚠ 角度换算必须取负（资产像素空间 y 向下 → 世界空间 y 向上），与渲染层 `rotation.z = -angle` 同口径——曾因镜像倾角导致斜置盒假阳性命中（"视觉未接触却判定命中"，26.12.22 修复）。另：`distX/sumHalfX` 诊断日志用原始 half 未做旋转投影，斜盒（|angle|>30°）数字仅供参考
 7. 攻击结束当前按"当前帧是否仍存在 `attackInstanceId`"隐式判断；若后续出现"中间空帧再出刀"动作，需要改为更显式的生命周期机制。
 8. `ImpactContext` 已增加生命周期守卫（`expectedStateAtResolve` + `stateEntrySerialAtCreate`），用于避免过期 `nextState` 在 `impact` 结束时误跳转。
 9. `ContactResolver` 当前采用"同一攻击实例对同一目标只取首次结果"的规则：若该 `attackInstanceId|targetId` 已产生 `hit`，后续 guard/parry 不再覆盖该结果。
