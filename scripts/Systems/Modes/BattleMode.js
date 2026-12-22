@@ -267,7 +267,8 @@ export class BattleMode extends BaseMode {
         combatSystem.fixedUpdate(combatants, tickCount, {
             boundary: stageBoundary,
             projectiles: activeProjectiles,
-            projectileManager: this._projectileManager
+            projectileManager: this._projectileManager,
+            scene: this.context.scene?.scene ?? null
         });
 
         // post-combat clamp — 保险，防止 knockback / freezeImpact 后任何漏网位移推出边界

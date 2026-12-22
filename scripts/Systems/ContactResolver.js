@@ -313,6 +313,16 @@ export class ContactResolver {
                     pushbackMultiplier: attackerImpact.pushbackMultiplier ?? 0.05,
                 }
             });
+
+            // debug 伴生可视化：把本次 P2 命中的两个 OBB 几何快照下发，展示层冻结显示（白描边 + 2s 后消失）
+            if (this.debugTrace) {
+                effects.push({
+                    type: "debugHitFreeze",
+                    durationMs: 2000,
+                    weapon: { id: w.id, center: { ...w.center }, half: { ...w.half }, angle: w.angle ?? 0 },
+                    hitbox: { id: h.id, center: { ...h.center }, half: { ...h.half }, angle: h.angle ?? 0 }
+                });
+            }
         }
 
         this.#detectContactExceptions(snapshots, frameContacts, effects, tickCount);
@@ -487,8 +497,9 @@ export class ContactResolver {
     }
 
     #obbIntersect2D(a, b) {
-        const aAngle = (a.angle ?? 0) * Math.PI / 180;
-        const bAngle = (b.angle ?? 0) * Math.PI / 180;
+        // 资产 angle 定义在像素空间（y 向下），世界空间（y 向上）需取负，与渲染层 rotation.z = -angle 同口径
+        const aAngle = -(a.angle ?? 0) * Math.PI / 180;
+        const bAngle = -(b.angle ?? 0) * Math.PI / 180;
 
         const aCos = Math.cos(aAngle);
         const aSin = Math.sin(aAngle);
@@ -512,8 +523,8 @@ export class ContactResolver {
     }
 
     #separatedOnAxis(a, b, axis) {
-        const aAngle = (a.angle ?? 0) * Math.PI / 180;
-        const bAngle = (b.angle ?? 0) * Math.PI / 180;
+        const aAngle = -(a.angle ?? 0) * Math.PI / 180;
+        const bAngle = -(b.angle ?? 0) * Math.PI / 180;
 
         const aCos = Math.cos(aAngle);
         const aSin = Math.sin(aAngle);

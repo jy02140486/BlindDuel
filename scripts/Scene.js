@@ -340,6 +340,7 @@ export class Scene {
         if (this.walkArea) {
             this.walkArea.setVisible(v);
         }
+        this._game?.combatSystem?.setDebugHitFreezeVisible?.(v);
         this._game?.exploreCameraRig?.setDebugVisible?.(v);
         this._game?.cameraRig?.setDebugVisible?.(v);
         this._game?.inputSystem?.setDebugVisible?.(v);

@@ -9,6 +9,8 @@ export class CombatSystem {
         this.resolver = options.resolver ?? new ContactResolver({ ...options, combatTuning: this.tuning });
         this.projectileResolver = options.projectileResolver ?? new ProjectileContactResolver({ debugTrace: options.debugTrace });
         this.debugTrace = options.debugTrace ?? false;
+        this._debugHitFreezeMeshes = [];
+        this._debugHitFreezeVisible = true;
         this.cameraManager = options.cameraManager ?? null;
         // 战斗结果事件总线（Game 在 animationEventBus 创建后回填）：CombatSystem 只报告
         // 实际战斗结果（combat_* 语义事件），由音频系统经 SfxResolver 翻译成音效
@@ -60,6 +62,11 @@ export class CombatSystem {
                     projectileManager.initiateDeflect(effect.targetId, effect.context.deflectConfig);
                 }
                 continue;  // projectile_deflect 不需要 character target lookup
+            }
+
+            if (effect.type === "debugHitFreeze") {
+                this._spawnDebugHitFreeze(effect, worldContext?.scene ?? null);
+                continue;
             }
 
             // --- Character-targeted effects (existing pipeline) ---
@@ -434,6 +441,50 @@ export class CombatSystem {
                 counteredBy: attackerChar?.currentStateName ?? null,
                 perspective: "defender"
             });
+        }
+    }
+
+    // debugHitFreeze：把 P2 命中时刻的 weaponbox/hitbox OBB 在世界空间冻结成快照网格，
+    // 白描边 + 原类型色淡填充，durationMs 后自动销毁。纯 debug，release 下 effect 不下发。
+    _spawnDebugHitFreeze(effect, scene) {
+        if (!scene) return;
+        const makeSnapshot = (boxData, name, fillColor) => {
+            const mat = new BABYLON.StandardMaterial(`${name}_mat`, scene);
+            mat.diffuseColor = fillColor;
+            mat.emissiveColor = fillColor;
+            mat.alpha = 0.12;
+            mat.disableLighting = true;
+            const mesh = BABYLON.MeshBuilder.CreateBox(name, {
+                width: boxData.half.x * 2,
+                height: boxData.half.y * 2,
+                depth: boxData.half.z * 2
+            }, scene);
+            mesh.position.set(boxData.center.x, boxData.center.y, boxData.center.z);
+            mesh.rotation.z = -boxData.angle * Math.PI / 180;
+            mesh.material = mat;
+            mesh.renderingGroupId = 3;
+            mesh.isPickable = false;
+            mesh.enableEdgesRendering();
+            mesh.edgesWidth = 2;
+            mesh.edgesColor = new BABYLON.Color4(1, 1, 1, 1);
+            this._debugHitFreezeMeshes.push(mesh);
+            mesh.setEnabled(this._debugHitFreezeVisible);
+            const durationMs = effect.durationMs ?? 2000;
+            setTimeout(() => {
+                if (!mesh.isDisposed()) mesh.dispose(false, true);
+                const idx = this._debugHitFreezeMeshes.indexOf(mesh);
+                if (idx >= 0) this._debugHitFreezeMeshes.splice(idx, 1);
+            }, durationMs);
+            return mesh;
+        };
+        makeSnapshot(effect.weapon, `debugHitFreeze_weapon_${effect.weapon.id}`, new BABYLON.Color3(1, 0.3, 0.3));
+        makeSnapshot(effect.hitbox, `debugHitFreeze_hitbox_${effect.hitbox.id}`, new BABYLON.Color3(1, 1, 0));
+    }
+
+    setDebugHitFreezeVisible(value) {
+        this._debugHitFreezeVisible = value;
+        for (const mesh of this._debugHitFreezeMeshes) {
+            mesh.setEnabled(value);
         }
     }
 

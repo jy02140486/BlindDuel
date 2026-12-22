@@ -213,8 +213,9 @@ export class ProjectileContactResolver {
     }
 
     #obbIntersect2D(a, b) {
-        const aAngle = (a.angle ?? 0) * Math.PI / 180;
-        const bAngle = (b.angle ?? 0) * Math.PI / 180;
+        // 资产 angle 定义在像素空间（y 向下），世界空间（y 向上）需取负，与渲染层 rotation.z = -angle 同口径
+        const aAngle = -(a.angle ?? 0) * Math.PI / 180;
+        const bAngle = -(b.angle ?? 0) * Math.PI / 180;
 
         const aCos = Math.cos(aAngle);
         const aSin = Math.sin(aAngle);
@@ -235,8 +236,8 @@ export class ProjectileContactResolver {
     }
 
     #separatedOnAxis(a, b, axis) {
-        const aAngle = (a.angle ?? 0) * Math.PI / 180;
-        const bAngle = (b.angle ?? 0) * Math.PI / 180;
+        const aAngle = -(a.angle ?? 0) * Math.PI / 180;
+        const bAngle = -(b.angle ?? 0) * Math.PI / 180;
 
         const aCos = Math.cos(aAngle);
         const aSin = Math.sin(aAngle);
