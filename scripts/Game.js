@@ -177,7 +177,7 @@ export class Game {
 
         this.gameFlowManager = new GameFlowManager(this);
 
-        this._setupDebugConsole();
+        if (!IS_RELEASE) this._setupDebugConsole();
     }
 
     async init() {
@@ -250,8 +250,23 @@ export class Game {
 
     fixedUpdate(clock) {
         this.clock = clock;
+        this._runDebugProbes(clock);
         if (!this._flowReady) return;
         this.scene.fixedUpdate(clock);
+    }
+
+    _runDebugProbes(clock) {
+        if (IS_RELEASE || !this._debugProbes?.length) return;
+        const remaining = [];
+        for (const p of this._debugProbes) {
+            const due = p.poll ? !!p.poll() : p.tick <= clock.tick;
+            if (due) {
+                try { p.fn(); } catch (err) { console.error("[debug] probe failed", err); }
+            } else {
+                remaining.push(p);
+            }
+        }
+        this._debugProbes = remaining;
     }
 
     updateRender(clock) {
@@ -658,6 +673,30 @@ export class Game {
         // 初始化移动管线分阶段调试标志
         // mode: 1=Phase1-only (采样直接传送), 2=Phase1+2 (采样+力), 3=全管线
         globalThis.__moveDebug = { mode: 3 };
+        self._debugProbes = [];
+
+        function _getHeroEntity() {
+            return self.scene?.entityPool?.find(e => e.id === "hero") ?? null;
+        }
+
+        function _applySimulatedHit(damage) {
+            const hero = _getHeroEntity();
+            if (!hero) {
+                console.warn("[debug] hero not found");
+                return;
+            }
+            const snap = hero.getCombatSnapshot?.();
+            if (snap?.dodgeActive === true) {
+                console.log(`[debug] simulated hit skipped: dodgeActive (state=${hero.currentStateName}) — 与 ContactResolver Phase 2 判定一致，无 hit`);
+                return;
+            }
+            if (snap?.boxes?.some(b => b.boxRole === "shield")) {
+                console.log(`[debug] simulated hit skipped: shield active (state=${hero.currentStateName}) — 真实路径为 guard_block，不进入 hit`);
+                return;
+            }
+            const ok = hero.takeDamage({ damage, knockbackX: 0.1 });
+            console.log(`[debug] simulated hit landed: takeDamage=${ok} state=${hero.currentStateName} pending=${hero.pendingCommands?.length ?? "?"}`);
+        }
 
         globalThis.debug = {
             /**
@@ -854,6 +893,114 @@ export class Game {
                 try { copy(json); } catch (_) { /* ignore */ }
                 return json;
             },
+
+            press(action) {
+                const hero = _getHeroEntity();
+                if (!hero?.controller) {
+                    console.warn("[debug] hero/controller not found");
+                    return;
+                }
+                hero.controller.queueCommand(action);
+                console.log(`[debug] queued "${action}" -> hero.controller (tick ${self.clock?.tick ?? "?"})`);
+            },
+
+            forceHit(damage = 1) {
+                const hero = _getHeroEntity();
+                if (!hero) {
+                    console.warn("[debug] hero not found");
+                    return;
+                }
+                const ok = hero.takeDamage({ damage, knockbackX: 0.1 });
+                console.log(`[debug] forceHit(damage=${damage}) takeDamage=${ok} state=${hero.currentStateName}`);
+            },
+
+            forceState(name) {
+                const hero = _getHeroEntity();
+                if (!hero) {
+                    console.warn("[debug] hero not found");
+                    return;
+                }
+                hero.enterState(name);
+                console.log(`[debug] enterState("${name}") -> ${hero.currentStateName}`);
+            },
+
+            probeHit({ defense = null, offset = 0, damage = 1, pre = null } = {}) {
+                if (!self.clock) {
+                    console.warn("[debug] clock not ready");
+                    return;
+                }
+                const t = self.clock.tick;
+                if (pre) {
+                    if (!defense) {
+                        console.warn("[debug] probeHit: pre 需搭配 defense 使用");
+                        return;
+                    }
+                    self._debugProbes.push({ tick: t + 1, fn: () => this.press(pre) });
+                    self._debugProbes.push({
+                        poll: () => {
+                            const h = _getHeroEntity();
+                            return h?.currentStateName === "idle" && h.canAct?.() === false;
+                        },
+                        fn: () => {
+                            const h = _getHeroEntity();
+                            h?.controller?.queueCommand(defense);
+                            console.log(`[debug] probe: idle+冷却中 → press "${defense}"（消费被推迟，滞留窗口开启）@tick ${self.clock?.tick}`);
+                        },
+                    });
+                    self._debugProbes.push({
+                        poll: () => (_getHeroEntity()?.pendingCommands?.length ?? 0) > 0,
+                        fn: () => {
+                            console.log(`[debug] probe: 命令滞留确认 → 模拟命中 @tick ${self.clock?.tick}`);
+                            _applySimulatedHit(damage);
+                        },
+                    });
+                    console.log(`[debug] probe scheduled (冷却滞留竞态): pre="${pre}" → 等 idle+冷却 → press "${defense}" → 等滞留 → hit`);
+                    return;
+                }
+                const pressTick = t + 1 + Math.max(0, -offset);
+                const hitTick = t + 1 + Math.max(0, offset);
+                if (defense) {
+                    self._debugProbes.push({ tick: pressTick, fn: () => this.press(defense) });
+                }
+                self._debugProbes.push({ tick: hitTick, fn: () => _applySimulatedHit(damage) });
+                self._debugProbes.sort((a, b) => a.tick - b.tick);
+                console.log(`[debug] probe scheduled: press="${defense ?? "none"}" @tick ${defense ? pressTick : "-"}, hit @tick ${hitTick} (offset=${offset})`);
+            },
+
+            cancelProbe() {
+                const n = self._debugProbes.length;
+                self._debugProbes.length = 0;
+                console.log(`[debug] cancelled ${n} scheduled probe(s)`);
+            },
+
+            probeGuard({ counter = false } = {}) {
+                if (!self.clock) {
+                    console.warn("[debug] clock not ready");
+                    return;
+                }
+                self._debugProbes.push({ tick: self.clock.tick + 1, fn: () => this.press("guard") });
+                self._debugProbes.push({
+                    poll: () => _getHeroEntity()?.currentStateName === "guard",
+                    fn: () => {
+                        const h = _getHeroEntity();
+                        if (counter) {
+                            // 模拟 parry 后 pending 挂起（真实路径由 CombatSystem parry 结算设置）。
+                            // 探针回调先于本 tick 的 controller push 与 fixedUpdate tag 提交执行，
+                            // 接收门在此窗口评估 → pending 非空但 tag 未提交，正是 Fix 1 回归修复针对的一帧窗口
+                            h._pendingPostDefenseCounter = 2;
+                        }
+                        h?.controller?.queueCommand("zornhut");
+                        console.log(`[debug] probe: guard 态${counter ? " + pending counter 挂起（tag 未提交）" : "（无 counter 窗口）"} → press "zornhut" @tick ${self.clock?.tick}`);
+                    },
+                });
+                console.log(`[debug] probeGuard scheduled: counter=${counter} — guard → ${counter ? "pending 挂起 + " : ""}press zornhut（观察接收门：true 应出 nachschlag，false 应拒收）`);
+            },
+
+            trace(on = true) {
+                const pool = self.scene?.entityPool?.filter(e => "debugTrace" in e) ?? [];
+                for (const c of pool) c.debugTrace = !!on;
+                console.log(`[debug] debugTrace=${!!on} for ${pool.length} entities`);
+            },
         };
 
         console.log("[debug] Console interface ready. Try:");
@@ -870,5 +1017,11 @@ export class Game {
         console.log("  debug.setMoveMode(2) — Phase1+2: sampling+force, no collision");
         console.log("  debug.setMoveMode(3) — Full pipeline (default)");
         console.log("  debug.getMoveMode()  — query current mode");
+        console.log("  debug.press('dodge')  — inject input via controller (real input path)");
+        console.log("  debug.forceHit(1)  — raw takeDamage, bypasses dodge i-frame gate!");
+        console.log("  debug.forceState('clash')  — force enterState");
+        console.log("  debug.probeHit({defense:'dodge', offset:2, damage:1})  — frame-aligned auto repro");
+        console.log("  debug.probeHit({pre:'thrust', defense:'dodge'})  — cooldown-deferral race repro (real Bug1 path)");
+        console.log("  debug.cancelProbe()  — cancel scheduled probes");
     }
 }

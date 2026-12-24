@@ -577,8 +577,19 @@ export class CharacterBase {
 
     }
 
+    #commandRejectLogAt = new Map();
+
     pushCommand(command) {
         if (!this.#canAcceptCommand(command)) {
+            // 拒收不覆盖单槽；AI 每帧重排队场景靠 debugTrace 门 + 同键节流防刷屏
+            if (this.debugTrace) {
+                const now = performance.now();
+                const key = `${this.currentStateName}:${command}`;
+                if (now - (this.#commandRejectLogAt.get(key) ?? 0) > 1000) {
+                    this.#commandRejectLogAt.set(key, now);
+                    console.log(`[Input] "${command}" rejected at "${this.currentStateName}" (接收门: 同组静态条件不满足)`);
+                }
+            }
             return false;
         }
         this.pendingCommands.length = 0;
@@ -591,12 +602,45 @@ export class CharacterBase {
         for (const transition of transitions) {
             const conditions = transition.when ?? [];
             for (const condition of conditions) {
-                if (condition.command === command) {
+                if (condition.command !== command) {
+                    continue;
+                }
+                // 接收门收紧：同组 when 中静态条件（hasTag/parameter）须满足才接收；
+                // time 条件随动画推进在消费侧自然满足，不参与；canAct/throw 门保留在消费侧不重复
+                const gateSatisfied = conditions.every((c) => {
+                    if (c === condition || c.command || c.time) {
+                        return true;
+                    }
+                    return this.#matchesStaticCondition(c);
+                });
+                if (gateSatisfied) {
                     return true;
                 }
             }
         }
         return false;
+    }
+
+    #matchesStaticCondition(condition) {
+        if (condition.parameter) {
+            const parameterValue = this.#getTransitionParameterValue(condition.parameter);
+            if (typeof parameterValue === "undefined") {
+                return false;
+            }
+            return this.#compareValues(parameterValue, condition.op, condition.value);
+        }
+        if (condition.hasTag) {
+            return this.stateTags.has(condition.hasTag) || this.#pendingTagWillCommit(condition.hasTag);
+        }
+        return false;
+    }
+
+    // postDefenseCounter 的 pending 在解冻后的 fixedUpdate 提交（CombatCharacter 补提交路径，
+    // 刻意排除 guard 进入时机以免冻结期吃掉窗口），但提交运行在 controller push 之后、consume 之前——
+    // 接收门若只看 stateTags，会把 guard 第一帧的合法预输入拒掉。pending 非空即承诺 tag
+    // 必在任何一次消费前就位（冻结期消费被 canAct 挡住，解冻 tick 提交先于消费），视为条件已满足。
+    #pendingTagWillCommit(tag) {
+        return tag === "postDefenseCounterActive" && this._pendingPostDefenseCounter !== null;
     }
 
     hasState(stateName) {

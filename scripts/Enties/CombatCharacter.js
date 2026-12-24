@@ -321,6 +321,7 @@ export class CombatCharacter extends CharacterBase {
 
         if (this.combat.hp <= 0) {
             this.combat.isDead = true;
+            this.pendingCommands.length = 0;   // Fix 2：滞留预输入不跨死亡存活
             this.breathVfx?.stopEmission();   // 死亡不走 fatigue 通道：停发射，存量粒子自然消亡
             const deathState = ctx.deathState || this.combat.deathState;
             if (this.hasState(deathState)) {
@@ -340,6 +341,7 @@ export class CombatCharacter extends CharacterBase {
         }
 
         if (this.currentStateName !== hitState) {
+            this.pendingCommands.length = 0;   // Fix 2：hit 进入瞬间清队，滞留预输入（canAct 冷却推迟消费）不跨 hit 补招
             this.enterState(hitState);
         } else {
             // 已经在 hit 状态，仍重播 hit 动画表示新的伤害

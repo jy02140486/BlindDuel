@@ -67,7 +67,7 @@ export class BreathVfxComponent {
         // 疲劳状态节流日志：定位「不见效果」是没喂值还是曲线没到阈值
         if (effectiveDeltaMs > 0 && performance.now() - this._lastFatigueLog > 500) {
             this._lastFatigueLog = performance.now();
-            console.log(`[Breath] target=${this._fatigueTarget.toFixed(3)} smoothed=${this._fatigueSmoothed.toFixed(3)} threshold=${st.fullThreshold} emission=${this._emissionEnabled}`);
+            // console.log(`[Breath] target=${this._fatigueTarget.toFixed(3)} smoothed=${this._fatigueSmoothed.toFixed(3)} threshold=${st.fullThreshold} emission=${this._emissionEnabled}`);
         }
 
         // 时间门控：hitstop/暂停期间 updateSpeed 缩放为 0，粒子冻结，无需额外开关
@@ -86,7 +86,7 @@ export class BreathVfxComponent {
             const clipName = this.character?.animation?.currentClipName ?? "?";
             if (clipName !== this._lastAnchorMissClip) {
                 this._lastAnchorMissClip = clipName;
-                console.log(`[Breath] anchor miss: clip=${clipName}`);
+                // console.log(`[Breath] anchor miss: clip=${clipName}`);
             }
         }
 
@@ -120,7 +120,7 @@ export class BreathVfxComponent {
         if (fired) {
             const dv = this._dirVec;
             const dirTxt = dv ? `${dv.x.toFixed(2)},${dv.y.toFixed(2)}` : "NULL";
-            console.log(`[Breath] emit burst=${burst} fatigue=${t.toFixed(3)} dir=(${dirTxt}) anchor=(${anchor.x.toFixed(2)},${anchor.y.toFixed(2)}) facing=${this.character?.facing}`);
+            // console.log(`[Breath] emit burst=${burst} fatigue=${t.toFixed(3)} dir=(${dirTxt}) anchor=(${anchor.x.toFixed(2)},${anchor.y.toFixed(2)}) facing=${this.character?.facing}`);
         }
     }
 

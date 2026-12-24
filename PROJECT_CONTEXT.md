@@ -114,7 +114,7 @@ http://127.0.0.1:9000/itch_view.html
 - 动画事件系统设计稿（已归档）：`plans/archived/AnimationEventSystemDesign.MD`（v0.1，三层架构 Animation → AnimationEvent → Presentation Systems；Step 6a/6b 已落地，Step 6c 后置）
 - 动画事件资源目录：`Data/AnimationEvents/<char>/*.events.json`（sidecar 模式，与 atlas 对齐；战斗角色每 clip 一文件，NPC 一文件含所有 clip）
 - 音频工具用户文档：`docs/Audio Tools User Guide.MD`
-- 游戏入口：`scripts/Game.js`（WorldState / QuestManager / InventoryManager / AudioManager / Scene 的顶层组装）
+- 游戏入口：`scripts/Game.js`（WorldState / QuestManager / InventoryManager / AudioManager / Scene 的顶层组装；`_setupDebugConsole` 提供 debug.press/forceHit/forceState/probeHit/probeGuard/cancelProbe/trace 验证钩子 + `_runDebugProbes` 帧对齐探针调度器，确定性复现输入缓冲竞态见 `plans/26.12.23 输入缓冲策略调整.MD` §6.5；整套控制台与探针受 `IS_RELEASE` 门控，release 构建经 `scripts/tools/build_release.ps1` 覆写 ReleaseFlag.js 剥离）
 - AI 系统说明：`docs/AI系统说明.MD`（四层架构 + 配置位置 + 调参索引 + aiProfile 指南）
 - AI Profile 档位：`Data/AIProfiles.js`（tutorial / normal / elite / boss 四档 knob：baseDefense/decayAlpha/distanceAppetite/retreatDesire + Posture 层 5 个姿态旋钮 + attack 偏好分等）
 - 计划文档：`plans/` 目录（已完成计划归档在 `plans/archived/`）
@@ -194,6 +194,7 @@ http://127.0.0.1:9000/itch_view.html
 20. **Animation pause/resume 设计约定**（TimelineSequencer 新增 clip）：`pauseAnimation` / `resumeAnimation` 只在 `FrameAnimationComponent` 层冻结帧推进，不改 CharacterBase 上层逻辑。`_consumeTransition` 正常执行但 `normalizedTime` 不变，依赖动画进度的 transition 条件自然 freeze。`enterState` 内部 `animation.play()` 会重置 `_paused = false`，所以 pause 期间发生状态切换会自动解除暂停，不会残留脏状态。详见 TimelineSequencer User Guide §5.16 / §5.17。
 21. **cameraBlend 静态快照缺陷与三者对齐规则**（26.11.14 定性，修复性价比低暂接受）：`cameraBlend` 的 `toState` 是 startBlend 时的一次性快照，blend 期间目标位移积攒到 endBlend 归还瞬间释放成镜头跳变（实测 5.5s blend 攒 2.1 单位 target 瞬移）。设计规则：退场类 sequence 的**最后一段 `cameraBlend.endMs`、`switchMode.atMs`、`durationMs` 三者对齐**，归还/切模式/序列结束同帧完成无冻结窗口——只对齐 switchMode 和 durationMs、blend end 留前是不够的。诊断特征与修复尝试记录见 TimelineSequencer User Guide §9.4 规范 2 / 规范 4。
 22. **视口宽高比敏感性**：相机 clamp（ExploreCameraRig/DuelCameraRig）与正交尺寸依赖 `window.innerWidth/innerHeight`；itch 部署页嵌在固定 16:9 iframe 里，本地宽扁窗口下行为可能不同（26.11.30 tavern hall Y 轴边界跳过 bug 即此因）。本地复现部署视口用 `itch_view.html`，不要用改窗口大小的方式验证相机边界。
+23. **dodge 无敌语义的两套消费口径**：近战 `ContactResolver` 判定 snapshot 顶层 `dodgeActive` 字段（Phase 2 dodge 全免疫）；投掷物 `ProjectileContactResolver` 判定 per-box `invincible` 标志（`getCombatSnapshot` 对 `invincible || dodgeActive` 的 hitbox 统一打标）。两条管道结果一致（dodge 免疫），但检查位置不同——任何绕过 Resolver 直接调 `takeDamage` 的代码（如调试探针/脚本）必须用近战口径 `snapshot.dodgeActive` 判定命中资格，否则会复现出真实战斗中不存在的"dodge 中被命中"（per-box `invincible` 近战管道不消费，且 dodge 帧 collider 无 hitbox 盒会导致检查短路失效）；guard 态同理：真实路径是 guard_block 不换状态，直接 takeDamage 会把人从 guard 拽进 hit。另注意输入缓冲相关：`pendingCommands` 的真实滞留窗口来自消费侧 `canAct()` 冷却推迟消费（`CombatTuning.action.globalCooldownMs`，仅 committed 态攻击/guard/hit 退出回 idle 时触发，dodge→idle 不触发）——同帧"push vs hit"竞态不成立（BattleMode.fixedUpdate 内 push 先于 CombatSystem 命中）。
 
 ## 7. 当前文件结构
 > 文件清单见 §3「当前目录与关键文件」（含职责说明），不再单独维护树形结构，避免双份不同步。
