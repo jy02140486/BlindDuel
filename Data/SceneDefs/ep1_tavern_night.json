@@ -33,7 +33,7 @@
             "id": "enemy_2",
             "name": "manatarms",
             "kind": "enemy",
-            "pos": [0, -1.22],
+            "pos": [0, -2.22],
             "controller": "ai",
             "initialState": "CS_to_arms",
             "initialStatePaused": true,
@@ -79,7 +79,7 @@
         }
     ],
     "walkAreas": [
-        { "if": {}, "minX": -21, "maxX": 16, "minY": -1.8, "maxY": 0.4 ,
+        { "if": {}, "minX": -21, "maxX": 2, "minY": -1.8, "maxY": 0.4 ,
         "obstacles": [
         { "minX": -40.5, "maxX": -20.5, "minY": 0.2, "maxY": 0.6, "label": "grass_left" },
         { "minX": -17.2, "maxX": 20, "minY": -0.4, "maxY": 0.6, "label": "grass_right" }
@@ -113,7 +113,7 @@
         {
             "type": "battle",
             "id": "bt_field_1",
-            "pos": [-12, 0, 0],
+            "pos": [-16, 0, 0],
             "size": [3, 8, 4],
             "battleId": "battle_tavern_night_rabble",
             "condition": { "flagNot": "battle_tavern_night_rabble" },
@@ -123,7 +123,7 @@
         {
             "type": "battle",
             "id": "bt_tavern_night_manatarms",
-            "pos": [-4.5, 0, 0],
+            "pos": [-5.5, 0, 0],
             "size": [3, 8, 4],
             "battleId": "battle_tavern_night_manatarms",
             "condition": { "flagNot": "battle_tavern_night_manatarms" },
@@ -180,26 +180,6 @@
                 "renderingGroupId": 0,
                 "loopX": false,
                 "elements": [
-                    {
-                        "id": "building_1",
-                        "texture": "Art/Environment/House1.png",
-                        "kind": "single",
-                        "x": -5,
-                        "y": 2.7,
-                        "width": 6,
-                        "height": 6,
-                        "alphaIndex": 2
-                    },
-                    {
-                        "id": "building_2",
-                        "texture": "Art/Environment/House2.png",
-                        "kind": "single",
-                        "x": 4,
-                        "y": 4,
-                        "width": 16,
-                        "height": 8,
-                        "alphaIndex": 3
-                    },
                     {
                         "id": "grassbase",
                         "texture": "Art/Environment/grassbase.png",
