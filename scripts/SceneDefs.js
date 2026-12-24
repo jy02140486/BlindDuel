@@ -500,7 +500,7 @@ export const BATTLE_FIELD_EP1_TAVERN_ROOM = {
                 clips: [
                     { type: "inputLock", atMs: 0, locked: true },
                     { type: "command", atMs: 2500, command: "sheath" },
-                    { type: "inputLock", atMs: 3000, locked: false }
+                    { type: "inputLock", atMs: 6000, locked: false }
                 ]
             },
             {
